@@ -212,7 +212,7 @@ def main():
             "Children",
         ],
     )
-    parser.add_argument("--data_dir", type=str, default="../pilot_heterophily_tta/data")
+    parser.add_argument("--data_dir", type=str, default="data")
     parser.add_argument("--knn_k", type=int, default=10)
     parser.add_argument("--num_splits", type=int, default=10)
     parser.add_argument("--epochs", type=int, default=300)

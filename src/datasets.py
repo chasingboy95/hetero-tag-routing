@@ -47,7 +47,7 @@ def _load_tag_pt(pt_path, hint_cmd, num_splits=10):
 
 def load_graph_dataset(
     name,
-    data_dir="../pilot_heterophily_tta/data",
+    data_dir="data",
     num_splits=10,
     use_tag=False,
     tag_dir="data/tag_webkb",

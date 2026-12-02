@@ -15,13 +15,15 @@ tmp/
 *.pth
 *.npz
 
-# Ignore datasets/raw files except necessary .pt files
+# Ignore datasets/raw files except necessary .pt/.npz files
 *.pt
 data/*
 !data/embeddings/
 !data/tag_webkb/
 !data/tag_cstag/
 !data/tag_hetgb/
+!data/roman_empire/
+!data/amazon_ratings/
 
 data/embeddings/*
 !data/embeddings/*.pt
@@ -35,6 +37,22 @@ data/tag_cstag/*
 
 data/tag_hetgb/*
 !data/tag_hetgb/*.pt
+
+data/roman_empire/*
+!data/roman_empire/raw/
+data/roman_empire/raw/*
+!data/roman_empire/raw/*.npz
+!data/roman_empire/processed/
+data/roman_empire/processed/*
+!data/roman_empire/processed/*.pt
+
+data/amazon_ratings/*
+!data/amazon_ratings/raw/
+data/amazon_ratings/raw/*
+!data/amazon_ratings/raw/*.npz
+!data/amazon_ratings/processed/
+data/amazon_ratings/processed/*
+!data/amazon_ratings/processed/*.pt
 
 # OS / Editor
 .DS_Store
