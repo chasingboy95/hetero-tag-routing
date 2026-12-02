@@ -80,9 +80,9 @@ class GPRGNN(nn.Module):
 
 class SpectralSemanticLayer(nn.Module):
     """
-    单层谱域-语义路由层：
+    单层谱域-语义路由层（稳定路由版）：
       4 个通道: Identity (h), Orig Low-Pass (A h), Orig High-Pass ((I - A) h), Sem Low-Pass (A_sem h)
-      通过节点级 Softmax 门控动态融合，并带 LayerNorm 残差连接防止高噪图特征坍缩。
+      路由器直接读取层输入 h，降低不同随机种子下的初期路由抖动。
     """
 
     def __init__(self, hidden_dim, dropout=0.5, use_orig=True, use_sem=True):
@@ -107,8 +107,8 @@ class SpectralSemanticLayer(nn.Module):
             self.norm_sem = nn.LayerNorm(hidden_dim)
             num_views += 1
 
-        # 视图感知路由头（参数极轻，4 视图仅 512 -> 4）
-        self.router = nn.Linear(hidden_dim * num_views, num_views)
+        # 改动 1：路由器输入改回 hidden_dim（基于稳定表征 h 做路由）
+        self.router = nn.Linear(hidden_dim, num_views)
         self.out_norm = nn.LayerNorm(hidden_dim)
 
     def forward(self, h, adj_orig=None, adj_sem=None):
@@ -128,10 +128,9 @@ class SpectralSemanticLayer(nn.Module):
             views.append(F.relu(self.norm_sem(self.lin_sem(h_sem))))
 
         views_stack = torch.stack(views, dim=1)  # [N, V, d]
-        gates = F.softmax(self.router(torch.cat(views, dim=-1)), dim=-1).unsqueeze(-1)
+        gates = F.softmax(self.router(h), dim=-1).unsqueeze(-1)
         fused = (gates * views_stack).sum(dim=1)
 
-        # 残差护航 + LayerNorm 锁尺度，根治 ACM-GCN 在高噪图上的坍缩问题
         h_out = self.out_norm(
             h + F.dropout(fused, p=self.dropout, training=self.training)
         )
@@ -140,9 +139,8 @@ class SpectralSemanticLayer(nn.Module):
 
 class SemanticRoutedGNN(nn.Module):
     """
-    2 层谱域-语义自适应路由 GNN (Spectral-Semantic Routed GNN):
-      1. 局部谱域（低通 + 高通）与非局部语义捷径（Sem1）统一纳入节点级 Softmax 路由。
-      2. 2 层非线性堆叠捕获句法/高阶异配组合，同时保留 h0 强语义底座直连分类头。
+    2 层谱域-语义自适应路由 GNN (JK 拼接 + 稳定路由版):
+      分类头同时接收 [h0, h1, h2]，兼顾浅层语义降噪（Children/Amazon）与深层高频句法（Roman-Empire）。
     """
 
     def __init__(
@@ -171,26 +169,29 @@ class SemanticRoutedGNN(nn.Module):
                 for _ in range(num_layers)
             ]
         )
-        # 仅拼接 [h0, h_final] (2d 维)，既保住强 LLM 底座，又比旧版 5d 更防过拟合
-        self.cls = nn.Linear(hidden_dim * 2, out_dim)
+        # 改动 2：分类头维度改为 (num_layers + 1) * hidden_dim，对应 [h0, h1, h2]
+        self.cls = nn.Linear(hidden_dim * (num_layers + 1), out_dim)
         self.last_gate_mean = None
 
     def forward(self, x, adj_orig=None, adj_sem=None, **kwargs):
         h0 = self.enc(x)
         h = h0
+        layer_outs = [h0]
         gate_means = []
+
         for layer in self.layers:
             h, gates = layer(h, adj_orig=adj_orig, adj_sem=adj_sem)
+            # 改动 3：收集每一层输出
+            layer_outs.append(h)
             if not self.training:
                 gate_means.append(gates.mean(dim=0))
 
         if not self.training and gate_means:
-            # 依次对应: [Self, Orig_LP, Orig_HP, Sem_LP]
             self.last_gate_mean = (
                 torch.stack(gate_means, dim=0).mean(dim=0).detach().cpu().tolist()
             )
 
-        out = torch.cat([h0, h], dim=-1)
+        out = torch.cat(layer_outs, dim=-1)
         return self.cls(out)
 
 
