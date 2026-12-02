@@ -81,7 +81,13 @@ def semantic_route_edges(edge_index, x, threshold=0.2):
     """
     row, col = edge_index
     x_norm = F.normalize(x, p=2, dim=-1)
-    edge_sim = (x_norm[row] * x_norm[col]).sum(dim=-1)
+    chunk_size = 200_000
+    sims = []
+    for start in range(0, row.size(0), chunk_size):
+        end = start + chunk_size
+        sim_chunk = (x_norm[row[start:end]] * x_norm[col[start:end]]).sum(dim=-1)
+        sims.append(sim_chunk)
+    edge_sim = torch.cat(sims, dim=0)
 
     homo_mask = edge_sim >= threshold
     hetero_mask = ~homo_mask
