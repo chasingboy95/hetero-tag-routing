@@ -136,8 +136,8 @@ def run_one_dataset(name, args, device):
         f"[Homophily] Routed A_hetero: {h_routed_hetero:.4f}  (Edges: {hetero_edges.size(1)})\n"
     )
 
-    adj_orig = build_norm_adj(data.edge_index, data.num_nodes)
-    adj_sem = build_norm_adj(sem_edges, data.num_nodes)
+    adj_orig = build_norm_adj(data.edge_index, data.num_nodes).to(device)
+    adj_sem = build_norm_adj(sem_edges, data.num_nodes).to(device)
 
     graph_inputs = {
         "adj_orig": adj_orig,
