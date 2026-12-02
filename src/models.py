@@ -108,7 +108,7 @@ class SpectralSemanticLayer(nn.Module):
             num_views += 1
 
         # 改动 1：路由器输入改回 hidden_dim（基于稳定表征 h 做路由）
-        self.router = nn.Linear(hidden_dim, num_views)
+        self.router = nn.Linear(hidden_dim * num_views, num_views)
         self.out_norm = nn.LayerNorm(hidden_dim)
 
     def forward(self, h, adj_orig=None, adj_sem=None):
@@ -128,7 +128,7 @@ class SpectralSemanticLayer(nn.Module):
             views.append(F.relu(self.norm_sem(self.lin_sem(h_sem))))
 
         views_stack = torch.stack(views, dim=1)  # [N, V, d]
-        gates = F.softmax(self.router(h), dim=-1).unsqueeze(-1)
+        gates = F.softmax(self.router(torch.cat(views, dim=-1)), dim=-1).unsqueeze(-1)
         fused = (gates * views_stack).sum(dim=1)
 
         h_out = self.out_norm(
