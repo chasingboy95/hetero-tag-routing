@@ -170,7 +170,7 @@ class SemanticRoutedGNN(nn.Module):
             ]
         )
         # 改动 2：分类头维度改为 (num_layers + 1) * hidden_dim，对应 [h0, h1, h2]
-        self.cls = nn.Linear(hidden_dim * (num_layers + 1), out_dim)
+        self.cls = nn.Linear(hidden_dim * 2, out_dim)
         self.last_gate_mean = None
 
     def forward(self, x, adj_orig=None, adj_sem=None, **kwargs):
@@ -191,7 +191,7 @@ class SemanticRoutedGNN(nn.Module):
                 torch.stack(gate_means, dim=0).mean(dim=0).detach().cpu().tolist()
             )
 
-        out = torch.cat(layer_outs, dim=-1)
+        out = torch.cat([h0, h], dim=-1)
         return self.cls(out)
 
 
