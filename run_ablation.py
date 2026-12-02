@@ -85,7 +85,7 @@ def run_ablation_one(name, args, device):
     )
     data = data.to(device)
     if args.emb_path:
-        emb = torch.load(args.emb_path, map_location=device, weights_only=True)
+        emb = torch.load(args.emb_path, map_location=device, weights_only=False)
         expected_nodes = data.y.size(0)
         if emb.size(0) != expected_nodes:
             raise ValueError(

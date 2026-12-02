@@ -67,7 +67,7 @@ class OllamaEmbedder:
         all_embs: list[list[float]] = []
         start_offset = 0
         if ckpt_path and os.path.exists(ckpt_path):
-            ckpt = torch.load(ckpt_path, map_location="cpu", weights_only=True)
+            ckpt = torch.load(ckpt_path, map_location="cpu", weights_only=False)
             if ckpt.get("meta") == meta:
                 prev_tensor = ckpt["embeddings"]
                 all_embs = prev_tensor.tolist()

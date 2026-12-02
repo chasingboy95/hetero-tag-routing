@@ -131,7 +131,7 @@ def prepare_children(raw_text_dir: str, out_dir: str):
             filename="bookchild/sbert_x.pt",
             repo_type="dataset",
         )
-        x = torch.load(sbert_path, map_location="cpu", weights_only=True).float().cpu()
+        x = torch.load(sbert_path, map_location="cpu", weights_only=False).float().cpu()
 
     y = d.y.long().cpu()
     num_classes = (

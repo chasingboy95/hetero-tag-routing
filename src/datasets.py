@@ -29,7 +29,7 @@ def _load_tag_pt(pt_path, hint_cmd, num_splits=10):
         raise FileNotFoundError(
             f"TAG dataset file not found: {pt_path}. Run `{hint_cmd}` first."
         )
-    payload = torch.load(pt_path, map_location="cpu", weights_only=True)
+    payload = torch.load(pt_path, map_location="cpu", weights_only=False)
     data = Data(
         x=payload["x"],
         edge_index=payload["edge_index"],
