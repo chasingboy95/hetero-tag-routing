@@ -7,15 +7,34 @@ __pycache__/
 .venv/
 venv/
 
-# Datasets, embeddings, caches, logs, and temporary files
-data/
+# Caches, logs, and temporary files
 cache/
 logs/
 results/
 tmp/
-*.pt
 *.pth
 *.npz
+
+# Ignore datasets/raw files except necessary .pt files
+*.pt
+data/*
+!data/embeddings/
+!data/tag_webkb/
+!data/tag_cstag/
+!data/tag_hetgb/
+
+data/embeddings/*
+!data/embeddings/*.pt
+data/embeddings/test_qwen3.pt
+
+data/tag_webkb/*
+!data/tag_webkb/*.pt
+
+data/tag_cstag/*
+!data/tag_cstag/*.pt
+
+data/tag_hetgb/*
+!data/tag_hetgb/*.pt
 
 # OS / Editor
 .DS_Store
