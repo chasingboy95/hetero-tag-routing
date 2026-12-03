@@ -80,77 +80,98 @@ class GPRGNN(nn.Module):
 
 class SpectralSemanticLayer(nn.Module):
     """
-    解耦式谱域-语义路由层：
-      1. 局部谱域通道 [Self, Orig_LP, Orig_HP] 内部做 3 路 Softmax 路由；
-      2. 非局部语义通道 Sem_LP 通过负偏置初始化的独立门控（Zero-Init Gating）叠加，
-         保证 Full 模型从 Self+Orig 的最优轨迹起步，无用时自动关闭，有用时自动放大。
+    v7 定稿版 4 路谱域-语义路由层（支持消融开关）：
+      - use_orig: 是否启用原图通道
+      - use_hp: 是否启用原图高频差分通道 (I - A)h
+      - use_sem: 是否启用语义 k-NN 低通通道
+      - use_routing: True=节点级动态 Softmax 路由, False=静态均分融合
+      - use_residual: 是否启用层内残差连接
     """
 
-    def __init__(self, hidden_dim, dropout=0.5, use_orig=True, use_sem=True):
+    def __init__(
+        self,
+        hidden_dim,
+        dropout=0.5,
+        use_orig=True,
+        use_sem=True,
+        use_hp=True,
+        use_residual=True,
+        use_routing=True,
+    ):
         super().__init__()
         self.dropout = dropout
         self.use_orig = use_orig
         self.use_sem = use_sem
+        self.use_hp = use_hp
+        self.use_residual = use_residual
+        self.use_routing = use_routing
 
         self.lin_id = nn.Linear(hidden_dim, hidden_dim)
         self.norm_id = nn.LayerNorm(hidden_dim)
-        num_local_views = 1
+        num_views = 1
 
         if use_orig:
             self.lin_lp = nn.Linear(hidden_dim, hidden_dim)
             self.norm_lp = nn.LayerNorm(hidden_dim)
-            self.lin_hp = nn.Linear(hidden_dim, hidden_dim)
-            self.norm_hp = nn.LayerNorm(hidden_dim)
-            num_local_views += 2
-
-        self.router = nn.Linear(hidden_dim * num_local_views, num_local_views)
+            num_views += 1
+            if use_hp:
+                self.lin_hp = nn.Linear(hidden_dim, hidden_dim)
+                self.norm_hp = nn.LayerNorm(hidden_dim)
+                num_views += 1
 
         if use_sem:
             self.lin_sem = nn.Linear(hidden_dim, hidden_dim)
             self.norm_sem = nn.LayerNorm(hidden_dim)
-            # 独立语义门控：零权重 + 负偏置初始化，初始门控值约 0.047
-            self.sem_gate = nn.Linear(hidden_dim * 2, 1)
-            nn.init.zeros_(self.sem_gate.weight)
-            nn.init.constant_(self.sem_gate.bias, -3.0)
+            num_views += 1
+
+        if use_routing:
+            self.router = nn.Linear(hidden_dim * num_views, num_views)
+        else:
+            self.router = None
 
         self.out_norm = nn.LayerNorm(hidden_dim)
 
     def forward(self, h, adj_orig=None, adj_sem=None):
-        local_views = [F.relu(self.norm_id(self.lin_id(h)))]
+        views = [F.relu(self.norm_id(self.lin_id(h)))]
 
         if self.use_orig:
             if adj_orig is None:
                 raise ValueError("adj_orig is required when use_orig=True")
             h_agg = torch.sparse.mm(adj_orig, h)
-            local_views.append(F.relu(self.norm_lp(self.lin_lp(h_agg))))
-            local_views.append(F.relu(self.norm_hp(self.lin_hp(h - h_agg))))
-
-        views_stack = torch.stack(local_views, dim=1)  # [N, V_local, d]
-        local_gates = F.softmax(self.router(torch.cat(local_views, dim=-1)), dim=-1)
-        fused = (local_gates.unsqueeze(-1) * views_stack).sum(dim=1)
+            views.append(F.relu(self.norm_lp(self.lin_lp(h_agg))))
+            if self.use_hp:
+                views.append(F.relu(self.norm_hp(self.lin_hp(h - h_agg))))
 
         if self.use_sem:
             if adj_sem is None:
                 raise ValueError("adj_sem is required when use_sem=True")
-            h_sem = F.relu(self.norm_sem(self.lin_sem(torch.sparse.mm(adj_sem, h))))
-            beta_sem = torch.sigmoid(
-                self.sem_gate(torch.cat([h, h_sem], dim=-1))
-            )  # [N, 1]
-            fused = fused + beta_sem * h_sem
-            all_gates = torch.cat([local_gates, beta_sem], dim=-1)
-        else:
-            all_gates = local_gates
+            h_sem = torch.sparse.mm(adj_sem, h)
+            views.append(F.relu(self.norm_sem(self.lin_sem(h_sem))))
 
-        h_out = self.out_norm(
-            h + F.dropout(fused, p=self.dropout, training=self.training)
+        views_stack = torch.stack(views, dim=1)  # [N, V, d]
+        if self.use_routing:
+            gates = F.softmax(self.router(torch.cat(views, dim=-1)), dim=-1).unsqueeze(
+                -1
+            )
+        else:
+            gates = torch.full(
+                (h.size(0), len(views), 1),
+                1.0 / len(views),
+                device=h.device,
+                dtype=h.dtype,
+            )
+
+        fused = (gates * views_stack).sum(dim=1)
+        dropped = F.dropout(fused, p=self.dropout, training=self.training)
+        h_out = (
+            self.out_norm(h + dropped) if self.use_residual else self.out_norm(dropped)
         )
-        return h_out, all_gates
+        return h_out, gates.squeeze(-1)
 
 
 class SemanticRoutedGNN(nn.Module):
     """
-    2 层谱域-语义自适应路由 GNN (JK 拼接 + 稳定路由版):
-      分类头同时接收 [h0, h1, h2]，兼顾浅层语义降噪（Children/Amazon）与深层高频句法（Roman-Empire）。
+    v7 定稿版 2 层谱域-语义自适应路由 GNN（[h0, h] 拼接 + 消融开关）
     """
 
     def __init__(
@@ -162,9 +183,13 @@ class SemanticRoutedGNN(nn.Module):
         dropout=0.5,
         use_orig=True,
         use_sem=True,
+        use_hp=True,
+        use_residual=True,
+        use_routing=True,
     ):
         super().__init__()
         self.dropout = dropout
+        self.use_residual = use_residual
         self.enc = nn.Sequential(
             nn.Linear(in_dim, hidden_dim),
             nn.LayerNorm(hidden_dim),
@@ -174,25 +199,28 @@ class SemanticRoutedGNN(nn.Module):
         self.layers = nn.ModuleList(
             [
                 SpectralSemanticLayer(
-                    hidden_dim, dropout=dropout, use_orig=use_orig, use_sem=use_sem
+                    hidden_dim,
+                    dropout=dropout,
+                    use_orig=use_orig,
+                    use_sem=use_sem,
+                    use_hp=use_hp,
+                    use_residual=use_residual,
+                    use_routing=use_routing,
                 )
                 for _ in range(num_layers)
             ]
         )
-        # 改动 2：分类头维度改为 (num_layers + 1) * hidden_dim，对应 [h0, h1, h2]
-        self.cls = nn.Linear(hidden_dim * 2, out_dim)
+        cls_in_dim = hidden_dim * 2 if use_residual else hidden_dim
+        self.cls = nn.Linear(cls_in_dim, out_dim)
         self.last_gate_mean = None
 
     def forward(self, x, adj_orig=None, adj_sem=None, **kwargs):
         h0 = self.enc(x)
         h = h0
-        layer_outs = [h0]
         gate_means = []
 
         for layer in self.layers:
             h, gates = layer(h, adj_orig=adj_orig, adj_sem=adj_sem)
-            # 改动 3：收集每一层输出
-            layer_outs.append(h)
             if not self.training:
                 gate_means.append(gates.mean(dim=0))
 
@@ -201,7 +229,7 @@ class SemanticRoutedGNN(nn.Module):
                 torch.stack(gate_means, dim=0).mean(dim=0).detach().cpu().tolist()
             )
 
-        out = torch.cat([h0, h], dim=-1)
+        out = torch.cat([h0, h], dim=-1) if self.use_residual else h
         return self.cls(out)
 
 

@@ -116,17 +116,17 @@ def run_ablation_one(name, args, device):
 
     h_dim = args.hidden_dim
     variants = {
-        "1. Self-Only": lambda: SemanticRoutedGNN(
-            data.x.size(1), h_dim, num_classes, use_orig=False, use_sem=False
+        "1. w/o High-Pass (Orig_HP)": lambda: SemanticRoutedGNN(
+            data.x.size(1), h_dim, num_classes, use_hp=False
         ),
-        "2. Self + Orig": lambda: SemanticRoutedGNN(
-            data.x.size(1), h_dim, num_classes, use_orig=True, use_sem=False
+        "2. w/o Residual (h0-Anchor)": lambda: SemanticRoutedGNN(
+            data.x.size(1), h_dim, num_classes, use_residual=False
         ),
-        "3. Self + Sem": lambda: SemanticRoutedGNN(
-            data.x.size(1), h_dim, num_classes, use_orig=False, use_sem=True
+        "3. w/o Adaptive Routing": lambda: SemanticRoutedGNN(
+            data.x.size(1), h_dim, num_classes, use_routing=False
         ),
         "4. Self + Orig + Sem (Full)": lambda: SemanticRoutedGNN(
-            data.x.size(1), h_dim, num_classes, use_orig=True, use_sem=True
+            data.x.size(1), h_dim, num_classes
         ),
     }
 
