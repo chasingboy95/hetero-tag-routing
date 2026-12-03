@@ -1,0 +1,24 @@
+{
+  "datasets": [
+    "Roman-Empire",
+    "Amazon-Ratings",
+    "Children"
+  ],
+  "num_splits": 3,
+  "logs_dir": "logs",
+  "input_dir": null,
+  "out_dir": "logs/reliability_diagnosis",
+  "overwrite": false,
+  "sources": [
+    "logs/strong_comp_Roman-Empire/nodes/Roman-Empire/split_00.npz",
+    "logs/strong_comp_Roman-Empire/nodes/Roman-Empire/split_01.npz",
+    "logs/strong_comp_Roman-Empire/nodes/Roman-Empire/split_02.npz",
+    "logs/strong_comp_Amazon-Ratings/nodes/Amazon-Ratings/split_00.npz",
+    "logs/strong_comp_Amazon-Ratings/nodes/Amazon-Ratings/split_01.npz",
+    "logs/strong_comp_Amazon-Ratings/nodes/Amazon-Ratings/split_02.npz",
+    "logs/strong_comp_Children/nodes/Children/split_00.npz",
+    "logs/strong_comp_Children/nodes/Children/split_01.npz",
+    "logs/strong_comp_Children/nodes/Children/split_02.npz"
+  ],
+  "note": "Test-only descriptive diagnosis; do not select deployment thresholds on these results."
+}
