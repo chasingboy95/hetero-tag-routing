@@ -180,7 +180,9 @@ def run_ablation_one(name, args, device):
                     and getattr(model, "last_gate_mean", None)
                 ):
                     g = [round(v, 3) for v in model.last_gate_mean]
-                    tqdm.write(f"[Mean Routing Gates (Self, Orig1, Orig2, Sem1)] {g}")
+                    tqdm.write(
+                        f"[Mean Routing Gates (Self, Orig_LP, Orig_HP, Sem_LP)] {g}"
+                    )
 
     full_mean = np.mean(results["4. Self + Orig + Sem (Full)"]) * 100
     print(f"{'Variant':<28} | {'Test Acc (Mean ± Std)':<22} | {'vs Full':<8}")
