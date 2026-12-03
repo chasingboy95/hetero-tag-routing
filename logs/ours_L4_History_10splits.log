@@ -1,0 +1,4 @@
+
+=== SemanticRouted (L=4): History (Nodes: 41551, Splits: 10) ===
+SemanticRouted (L=4) |  85.74% ± 0.47%
+[Mean Routing Gates (Self, Orig_LP, Orig_HP, Sem_LP)] [0.148, 0.22, 0.384, 0.249]

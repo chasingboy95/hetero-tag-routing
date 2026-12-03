@@ -1,0 +1,10 @@
+[Feature] Replaced data.x with data/embeddings/history_qwen3_0.6b_task.pt, shape=(41551, 1024)
+
+=== Ablation: History [TAG] (Nodes: 41551, Splits: 10, k=10, keep_ratio=0.5, SemEdges=205261, SemH=0.8277) ===
+[Mean Routing Gates (Self, Orig_LP, Orig_HP, Sem_LP)] [0.321, 0.258, 0.201, 0.22]
+Variant                      | Test Acc (Mean ± Std)  | vs Full 
+-----------------------------------------------------------------
+1. w/o High-Pass (Orig_HP)   |  85.62% ± 0.51%       |  -0.03%
+2. w/o Residual (h0-Anchor)  |  85.39% ± 0.57%       |  -0.26%
+3. w/o Adaptive Routing      |  85.73% ± 0.48%       |  +0.08%
+4. Self + Orig + Sem (Full)  |  85.65% ± 0.48%       |  +0.00%

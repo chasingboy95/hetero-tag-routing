@@ -1,0 +1,10 @@
+[Feature] Replaced data.x with data/embeddings/amazon_ratings_qwen3_0.6b_task.pt, shape=(24492, 1024)
+
+=== Ablation: Amazon-Ratings [TAG] (Nodes: 24492, Splits: 10, k=10, keep_ratio=0.5, SemEdges=122460, SemH=0.5203) ===
+[Mean Routing Gates (Self, Orig_LP, Orig_HP, Sem_LP)] [0.025, 0.423, 0.512, 0.04]
+Variant                      | Test Acc (Mean ± Std)  | vs Full 
+-----------------------------------------------------------------
+1. w/o High-Pass (Orig_HP)   |  56.34% ± 1.01%       |  -0.17%
+2. w/o Residual (h0-Anchor)  |  53.33% ± 1.21%       |  -3.18%
+3. w/o Adaptive Routing      |  56.53% ± 0.62%       |  +0.03%
+4. Self + Orig + Sem (Full)  |  56.50% ± 0.53%       |  +0.00%

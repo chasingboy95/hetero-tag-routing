@@ -1,0 +1,10 @@
+[Feature] Replaced data.x with data/embeddings/amazon_ratings_qwen3_0.6b_task.pt, shape=(24492, 1024)
+
+=== Ablation: Amazon-Ratings [TAG] (Nodes: 24492, Splits: 10, k=10, keep_ratio=0.5, SemEdges=122460, SemH=0.5203) ===
+[Mean Routing Gates (Self, Orig1, Orig2, Sem1)] [0.03, 0.328, 0.505, 0.137]
+Variant                      | Test Acc (Mean ± Std)  | vs Full 
+-----------------------------------------------------------------
+1. Self-Only                 |  55.03% ± 0.50%       |  -1.41%
+2. Self + Orig               |  57.03% ± 0.59%       |  +0.59%
+3. Self + Sem                |  54.88% ± 0.44%       |  -1.56%
+4. Self + Orig + Sem (Full)  |  56.44% ± 0.73%       |  +0.00%
