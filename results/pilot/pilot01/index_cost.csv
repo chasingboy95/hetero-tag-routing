@@ -1,3 +1,0 @@
-role,cost_status,documents,wall_seconds,recovery_seconds,output_bytes
-all,recovered_partial_not_cold,30,,163.61848980933428,772624
-staff,complete_cold_run,10,114.32817070931196,,391362

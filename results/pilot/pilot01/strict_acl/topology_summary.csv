@@ -1,5 +1,0 @@
-method,project_node,group_node,marker_node,project_group_edge,project_marker_edge,both_edges,complete_closed_wedge
-all_sources_closed_graph,0.0,0.0,1.0,0.0,0.0,0.0,0.0
-all_sources_graph,0.0,0.0,1.0,0.0,1.0,0.0,0.0
-any_source_graph,1.0,1.0,1.0,1.0,1.0,1.0,1.0
-reference_graph,1.0,1.0,1.0,1.0,1.0,1.0,1.0
