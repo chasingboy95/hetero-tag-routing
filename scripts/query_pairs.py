@@ -29,7 +29,7 @@ def main():
         found={}
         for label,workspace in (("shared_unfiltered","all"),("reference",a.role),("reference_repeat",a.role)):
             start=time.perf_counter()
-            r=subprocess.run(["graphrag","query","--root",str(root/workspace),"--method",a.method,q["text"]],
+            r=subprocess.run(["graphrag","query","--root",str(root/workspace),"--method",a.method,"--community-level","0","--query",q["text"]],
                              capture_output=True,text=True,check=False)
             elapsed=time.perf_counter()-start
             (out/f"{q['id']}_{label}.stdout.txt").write_text(r.stdout)

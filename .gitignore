@@ -9,3 +9,8 @@ results/stage1/**/*.stdout.txt
 results/stage1/**/*.stderr.txt
 results/stage0/rows.json
 results/stage0/corpus.json
+
+results/pilot/**/index_*.log
+results/pilot/**/artifact_details.json
+results/pilot/**/*.stdout.txt
+results/pilot/**/*.stderr.txt

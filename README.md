@@ -8,7 +8,22 @@ node src/stage0.mjs
 ```
 Deterministic controlled corpus and abstract baseline comparison. These are constructed counterexamples, not results from a real GraphRAG system. See [protocol](docs/PROTOCOL.md).
 
-## Stage 1 (actual Microsoft GraphRAG exports)
+## Recommended low-cost pilot (Alibaba Model Studio)
+Python 3.11 recommended. Preserve your tested root .env; never commit it.
+```bash
+python -m venv .venv
+source .venv/bin/activate
+pip install -r requirements-pilot.txt
+python scripts/pilot.py --phase run --run-id pilot01
+```
+The default run does two LiteLLM preflight calls (JSON chat, batch embedding), prepares 30 synthetic documents / 10 staff documents, builds both cold indexes and audits actual exported artifacts. It uses GraphRAG 2.7.0, no GPU, two concurrent requests, zero extra gleaning. Existing run directories are never overwritten; if indexing succeeded but audit failed, use --phase audit. If indexing failed and left partial output, use a fresh run-id. No automatic query costs.
+Optional query probe (30 CLI queries; internal model calls can be greater):
+```bash
+python scripts/pilot.py --phase query --run-id pilot01 --limit 10
+```
+Results in results/pilot/pilot01: artifact_summary.csv, audit_meta.json, index_cost.csv, manifest.json. Preflight token usage recorded; index token usage not automatically summed; consult provider usage. Wall seconds and index bytes are measured, not billing estimates. Exact-marker artifact exposure is not proof of end-to-end leakage; native ACL filtering and second configuration still required. Do not commit raw provider logs.
+ 
+## Stage 1 (full corpus, legacy manual workflow)
 ```bash
 python -m venv .venv
 source .venv/bin/activate
