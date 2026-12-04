@@ -1,0 +1,48 @@
+{
+  "datasets": [
+    "Roman-Empire"
+  ],
+  "num_splits": 3,
+  "epochs": 300,
+  "hidden_dim": 128,
+  "grid_size": 3,
+  "seed": 42,
+  "data_dir": "data",
+  "emb_dir": "data/embeddings",
+  "device": "cuda",
+  "out_dir": "logs/architecture_audit_Roman-Empire",
+  "version": 1,
+  "grid": [
+    [
+      0.01,
+      0.0005,
+      0.5
+    ],
+    [
+      0.005,
+      0.0005,
+      0.5
+    ],
+    [
+      0.01,
+      0.0005,
+      0.3
+    ]
+  ],
+  "variants": [
+    "acm_legacy",
+    "acm_reference_l2",
+    "acmii_reference_l2",
+    "acm_reference_l4",
+    "acm_reference_l4_sym",
+    "ours_l2",
+    "ours_l4",
+    "no_channel_ln",
+    "no_layer_residual",
+    "no_anchor",
+    "no_residual_anchor"
+  ],
+  "official_source": "SitaoLuan/ACM-GNN@75b4853f29b2ce0844283e4a64c4b1120feb295c",
+  "protocol": "shared raw X and masks, Adam CE, val accuracy checkpoint and hyperparameter selection; reference-style sparse ACM, not official end-to-end reproduction",
+  "ablations": "reuse selected ours_l4 hp; separate channel LN, layer residual and final anchor"
+}
