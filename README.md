@@ -58,3 +58,11 @@ python scripts/pilot.py --phase index --run-id pilot01
 python scripts/pilot.py --phase audit --run-id pilot01
 ```
 Recovery uses the official 2.7.0 workflow selection, validates prerequisite tables and backs up partial outputs. Only the final three workflows are executed for All. Recovered All runtime is not a cold-build measurement; wall_seconds remains null. Staff uses a complete cold run. No cost ratio should be inferred from those two timings. The recovery script is source-reviewed, not tested against live pilot outputs.
+
+## Offline strict ACL utility audit (pilot01)
+Reuse completed All and Staff exports; no API key or model calls needed.
+```bash
+python scripts/strict_acl_audit.py --self-test
+python scripts/strict_acl_audit.py --run-id pilot01
+```
+Outputs: results/pilot/pilot01/strict_acl/{primary.csv,paired_gaps.csv,summary.csv,per_query.csv,topology_summary.csv,topology.csv,primary_contexts.json,meta.json}. Primary screen BM25, K=5, 512 regex-word budget; sensitivity K=1,3,5,10 and budgets 256,512,1024 with IDF-free overlap ranking. Whole-object packing; no query-specific oracle used for ranking. Distinguish graph-only, graph+authorized text, and authorized raw documents. Strict closed-graph sensitivity additionally excludes edges whose endpoint entities are missing. This is an offline lexical proxy, not native GraphRAG query retrieval or an answer evaluation. No new method. Existing run outputs are not overwritten. Do not launch further paid experiments unless the primary and sensitivity results justify them.
