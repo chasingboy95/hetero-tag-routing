@@ -15,3 +15,6 @@ ZIP entries:
 - DBLP/label.dat (28780 bytes, CRC32 e79b8b68)
 - DBLP/label.dat.test (67369 bytes, CRC32 b17be0ea)
 - DBLP/node.dat (127509920 bytes, CRC32 ae0d23c8)
+
+## IMDB and ACM offline archives
+Source: https://github.com/CrawlScript/gnn_datasets/tree/master/HGB . IMDB.zip Git blob SHA 324daa693ed2acaa5731303e8b53ff5e43a0637c (2308004 bytes); ACM.zip Git blob SHA a949ccaa41f0f147c72ec1fa444ab5ccae128217 (4135915 bytes). ACM is stored in six ordered binary parts because of connector upload limits. Installer reconstructs original bytes in memory and checks original Git blob SHA, ZIP CRCs, required raw files and conflicts. Official Google Drive byte equivalence has not been independently established. Source archive contents and PyG loading remain to be validated on the experiment host. No Google Drive fallback is intended for these three datasets.
