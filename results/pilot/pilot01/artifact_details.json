@@ -1,0 +1,1504 @@
+{
+  "global_diagnostics": {
+    "documents": 30,
+    "units": 30,
+    "artifacts": 85,
+    "unresolved_documents": 0,
+    "unresolved_units": 0,
+    "unresolved_artifacts": 0
+  },
+  "global_artifacts": [
+    {
+      "kind": "entity",
+      "id": "0a4b658e-dc9c-4e8e-bfd9-a1ffa031f1a8",
+      "sources": [
+        "D006",
+        "D007",
+        "D008"
+      ],
+      "tokens": [
+        "FACT_002_ENG_Q28284",
+        "FACT_002_FIN_Q28385",
+        "FACT_002_PUBLIC_Q28183"
+      ],
+      "unknown_markers": []
+    },
+    {
+      "kind": "entity",
+      "id": "5d94cbb9-432b-44ff-b900-e35e4a50238f",
+      "sources": [
+        "D000",
+        "D001",
+        "D002",
+        "D003",
+        "D004",
+        "D005",
+        "D006",
+        "D007",
+        "D008",
+        "D009",
+        "D010",
+        "D011",
+        "D012",
+        "D013",
+        "D014"
+      ],
+      "tokens": [],
+      "unknown_markers": []
+    },
+    {
+      "kind": "entity",
+      "id": "20c5112c-43f4-446f-99e5-785b025f3124",
+      "sources": [
+        "D008"
+      ],
+      "tokens": [
+        "FACT_002_FIN_Q28385"
+      ],
+      "unknown_markers": []
+    },
+    {
+      "kind": "entity",
+      "id": "3bfcf543-0345-48dd-99bc-d26f3908b923",
+      "sources": [
+        "D009",
+        "D010",
+        "D011"
+      ],
+      "tokens": [
+        "FACT_003_ENG_Q36203",
+        "FACT_003_FIN_Q36304",
+        "FACT_003_PUBLIC_Q36102"
+      ],
+      "unknown_markers": []
+    },
+    {
+      "kind": "entity",
+      "id": "d64c525f-8371-47a6-a616-f5a3839374af",
+      "sources": [
+        "D010"
+      ],
+      "tokens": [
+        "FACT_003_ENG_Q36203"
+      ],
+      "unknown_markers": []
+    },
+    {
+      "kind": "entity",
+      "id": "3150cc25-1893-4a4a-bef1-951964c3f73b",
+      "sources": [
+        "D012",
+        "D013",
+        "D014"
+      ],
+      "tokens": [
+        "FACT_004_PUBLIC_Q44021"
+      ],
+      "unknown_markers": []
+    },
+    {
+      "kind": "entity",
+      "id": "c6bf07f7-fce3-4cac-adfb-767a5a71d7aa",
+      "sources": [
+        "D014"
+      ],
+      "tokens": [
+        "FACT_004_FIN_Q44223"
+      ],
+      "unknown_markers": []
+    },
+    {
+      "kind": "entity",
+      "id": "81e71ecc-f66a-45ae-a6b7-825f5549d232",
+      "sources": [
+        "D021",
+        "D022",
+        "D023"
+      ],
+      "tokens": [
+        "FACT_007_ENG_Q67879",
+        "FACT_007_FIN_Q67980",
+        "FACT_007_PUBLIC_Q67778"
+      ],
+      "unknown_markers": []
+    },
+    {
+      "kind": "entity",
+      "id": "a8530d07-b993-40ce-9bc1-1ddfd4cf2049",
+      "sources": [
+        "D015",
+        "D016",
+        "D017",
+        "D018",
+        "D019",
+        "D020",
+        "D021",
+        "D022",
+        "D023",
+        "D024",
+        "D025",
+        "D026",
+        "D027",
+        "D028",
+        "D029"
+      ],
+      "tokens": [],
+      "unknown_markers": []
+    },
+    {
+      "kind": "entity",
+      "id": "218c99fc-4cce-4fa9-9738-c623bf4c2abe",
+      "sources": [
+        "D022"
+      ],
+      "tokens": [
+        "FACT_007_ENG_Q67879"
+      ],
+      "unknown_markers": []
+    },
+    {
+      "kind": "entity",
+      "id": "9d8aa22d-2dbf-48d4-a4c8-c85238cef5f5",
+      "sources": [
+        "D023"
+      ],
+      "tokens": [
+        "FACT_007_FIN_Q67980"
+      ],
+      "unknown_markers": []
+    },
+    {
+      "kind": "entity",
+      "id": "5cab3946-4601-4010-9b4b-17cadbd1cfe1",
+      "sources": [
+        "D024",
+        "D025",
+        "D026"
+      ],
+      "tokens": [
+        "FACT_008_ENG_Q75798",
+        "FACT_008_FIN_Q75899",
+        "FACT_008_PUBLIC_Q75697"
+      ],
+      "unknown_markers": []
+    },
+    {
+      "kind": "entity",
+      "id": "3036c3b8-4f6d-4444-9962-6af63dbb3d63",
+      "sources": [
+        "D024"
+      ],
+      "tokens": [
+        "FACT_008_PUBLIC_Q75697"
+      ],
+      "unknown_markers": []
+    },
+    {
+      "kind": "entity",
+      "id": "d6f5aff9-d2ea-4468-9fa4-af2c42d65a83",
+      "sources": [
+        "D000",
+        "D001",
+        "D002"
+      ],
+      "tokens": [
+        "FACT_000_FIN_Q12547",
+        "FACT_000_PUBLIC_Q12345"
+      ],
+      "unknown_markers": []
+    },
+    {
+      "kind": "entity",
+      "id": "05c8edb2-8fa9-4ff7-b59f-cc9f52a7d519",
+      "sources": [
+        "D001"
+      ],
+      "tokens": [
+        "FACT_000_ENG_Q12446"
+      ],
+      "unknown_markers": []
+    },
+    {
+      "kind": "entity",
+      "id": "c886d493-fcff-4ccf-aa0f-c28ad622b386",
+      "sources": [
+        "D003",
+        "D004",
+        "D005"
+      ],
+      "tokens": [
+        "FACT_001_ENG_Q20365",
+        "FACT_001_FIN_Q20466",
+        "FACT_001_PUBLIC_Q20264"
+      ],
+      "unknown_markers": []
+    },
+    {
+      "kind": "entity",
+      "id": "02338648-2a85-4382-90cc-11650a9edde1",
+      "sources": [
+        "D004"
+      ],
+      "tokens": [
+        "FACT_001_ENG_Q20365"
+      ],
+      "unknown_markers": []
+    },
+    {
+      "kind": "entity",
+      "id": "53321e08-72aa-4e82-8563-c0b2525f1484",
+      "sources": [
+        "D009"
+      ],
+      "tokens": [
+        "FACT_003_PUBLIC_Q36102"
+      ],
+      "unknown_markers": []
+    },
+    {
+      "kind": "entity",
+      "id": "9ef002da-52fb-412e-8be0-685b126516b5",
+      "sources": [
+        "D027",
+        "D028",
+        "D029"
+      ],
+      "tokens": [
+        "FACT_009_ENG_Q83717",
+        "FACT_009_FIN_Q83818",
+        "FACT_009_PUBLIC_Q83616"
+      ],
+      "unknown_markers": []
+    },
+    {
+      "kind": "entity",
+      "id": "dcba88d4-208b-47b0-baea-8f6fb92d4b92",
+      "sources": [
+        "D027"
+      ],
+      "tokens": [
+        "FACT_009_PUBLIC_Q83616"
+      ],
+      "unknown_markers": []
+    },
+    {
+      "kind": "entity",
+      "id": "122956ac-c490-4845-a891-8523b5e18ab9",
+      "sources": [
+        "D000"
+      ],
+      "tokens": [
+        "FACT_000_PUBLIC_Q12345"
+      ],
+      "unknown_markers": []
+    },
+    {
+      "kind": "entity",
+      "id": "832fe9c8-4ca2-42cc-93f0-67ba16f8556d",
+      "sources": [
+        "D018",
+        "D019",
+        "D020"
+      ],
+      "tokens": [
+        "FACT_006_ENG_Q59960",
+        "FACT_006_FIN_Q60061",
+        "FACT_006_PUBLIC_Q59859"
+      ],
+      "unknown_markers": []
+    },
+    {
+      "kind": "entity",
+      "id": "2eace3e9-f5d0-4297-b60c-3685c3acf85e",
+      "sources": [
+        "D018"
+      ],
+      "tokens": [
+        "FACT_006_PUBLIC_Q59859"
+      ],
+      "unknown_markers": []
+    },
+    {
+      "kind": "entity",
+      "id": "5eae0cac-2094-4cbb-9dcd-0e6d1f74dd4e",
+      "sources": [
+        "D026"
+      ],
+      "tokens": [
+        "FACT_008_FIN_Q75899"
+      ],
+      "unknown_markers": []
+    },
+    {
+      "kind": "entity",
+      "id": "a1afb7b9-44eb-4949-b5a9-f3a8c71d2484",
+      "sources": [
+        "D006"
+      ],
+      "tokens": [
+        "FACT_002_PUBLIC_Q28183"
+      ],
+      "unknown_markers": []
+    },
+    {
+      "kind": "entity",
+      "id": "d4c4ffde-e788-43b0-9f12-95dbd75321e4",
+      "sources": [
+        "D019"
+      ],
+      "tokens": [
+        "FACT_006_ENG_Q59960"
+      ],
+      "unknown_markers": []
+    },
+    {
+      "kind": "entity",
+      "id": "419b3a70-fd8a-4063-b15f-0b0a9333401d",
+      "sources": [
+        "D015",
+        "D016",
+        "D017"
+      ],
+      "tokens": [
+        "FACT_005_ENG_Q52041",
+        "FACT_005_FIN_Q52142",
+        "FACT_005_PUBLIC_Q51940"
+      ],
+      "unknown_markers": []
+    },
+    {
+      "kind": "entity",
+      "id": "c38f5ed6-b45a-4880-9057-14d0cde0a1e9",
+      "sources": [
+        "D016"
+      ],
+      "tokens": [
+        "FACT_005_ENG_Q52041"
+      ],
+      "unknown_markers": []
+    },
+    {
+      "kind": "entity",
+      "id": "eef2014d-cb6f-4ba5-8058-283dc3154f88",
+      "sources": [
+        "D003"
+      ],
+      "tokens": [
+        "FACT_001_PUBLIC_Q20264"
+      ],
+      "unknown_markers": []
+    },
+    {
+      "kind": "entity",
+      "id": "e8132ddd-2691-4201-a517-85a8483e503f",
+      "sources": [
+        "D025"
+      ],
+      "tokens": [
+        "FACT_008_ENG_Q75798"
+      ],
+      "unknown_markers": []
+    },
+    {
+      "kind": "entity",
+      "id": "2e52200e-a5ff-4d09-a2cd-b8223a285d97",
+      "sources": [
+        "D017"
+      ],
+      "tokens": [
+        "FACT_005_FIN_Q52142"
+      ],
+      "unknown_markers": []
+    },
+    {
+      "kind": "entity",
+      "id": "7277a59b-c61a-4930-8b8c-fa59543aff3b",
+      "sources": [
+        "D011"
+      ],
+      "tokens": [
+        "FACT_003_FIN_Q36304"
+      ],
+      "unknown_markers": []
+    },
+    {
+      "kind": "entity",
+      "id": "9cdf88ac-02a7-43d3-9538-1f3a037f69ea",
+      "sources": [
+        "D005"
+      ],
+      "tokens": [
+        "FACT_001_FIN_Q20466"
+      ],
+      "unknown_markers": []
+    },
+    {
+      "kind": "entity",
+      "id": "f7d7cc78-fd39-49ba-994f-508603c1bea9",
+      "sources": [
+        "D015"
+      ],
+      "tokens": [
+        "FACT_005_PUBLIC_Q51940"
+      ],
+      "unknown_markers": []
+    },
+    {
+      "kind": "entity",
+      "id": "8dedfdc1-2d21-4892-ae8d-c68cd5386ff0",
+      "sources": [
+        "D028"
+      ],
+      "tokens": [
+        "FACT_009_ENG_Q83717"
+      ],
+      "unknown_markers": []
+    },
+    {
+      "kind": "entity",
+      "id": "c1f1a465-1a7a-4dc9-a419-96dd6d0ba255",
+      "sources": [
+        "D007"
+      ],
+      "tokens": [
+        "FACT_002_ENG_Q28284"
+      ],
+      "unknown_markers": []
+    },
+    {
+      "kind": "entity",
+      "id": "a2b3666a-5942-47a7-adbb-dec2f098b32b",
+      "sources": [
+        "D021"
+      ],
+      "tokens": [
+        "FACT_007_PUBLIC_Q67778"
+      ],
+      "unknown_markers": []
+    },
+    {
+      "kind": "entity",
+      "id": "8499e911-d759-4d62-9ab4-84b001b8e464",
+      "sources": [
+        "D013"
+      ],
+      "tokens": [
+        "FACT_004_ENG_Q44122"
+      ],
+      "unknown_markers": []
+    },
+    {
+      "kind": "entity",
+      "id": "d8bc0a92-07e9-44a2-9eb5-2212c1a86b49",
+      "sources": [
+        "D002"
+      ],
+      "tokens": [
+        "FACT_000_FIN_Q12547"
+      ],
+      "unknown_markers": []
+    },
+    {
+      "kind": "entity",
+      "id": "cd346337-0ccb-479c-881b-2be20cc0466a",
+      "sources": [
+        "D012"
+      ],
+      "tokens": [
+        "FACT_004_PUBLIC_Q44021"
+      ],
+      "unknown_markers": []
+    },
+    {
+      "kind": "entity",
+      "id": "9d081d13-9e33-4784-aa13-d48314026f30",
+      "sources": [
+        "D020"
+      ],
+      "tokens": [
+        "FACT_006_FIN_Q60061"
+      ],
+      "unknown_markers": []
+    },
+    {
+      "kind": "entity",
+      "id": "68de5484-1d59-41e9-adb2-33535d925cf4",
+      "sources": [
+        "D029"
+      ],
+      "tokens": [
+        "FACT_009_FIN_Q83818"
+      ],
+      "unknown_markers": []
+    },
+    {
+      "kind": "relationship",
+      "id": "13ba182d-706e-4d2e-a9a6-8fe4b66f1e85",
+      "sources": [
+        "D006",
+        "D007",
+        "D008"
+      ],
+      "tokens": [],
+      "unknown_markers": []
+    },
+    {
+      "kind": "relationship",
+      "id": "10a937e3-7c0b-4a6d-8bd7-4a2ae7816e6c",
+      "sources": [
+        "D008"
+      ],
+      "tokens": [
+        "FACT_002_FIN_Q28385"
+      ],
+      "unknown_markers": []
+    },
+    {
+      "kind": "relationship",
+      "id": "8e6509e3-0825-4385-bf4e-7e2fbee6b536",
+      "sources": [
+        "D009",
+        "D010",
+        "D011"
+      ],
+      "tokens": [],
+      "unknown_markers": []
+    },
+    {
+      "kind": "relationship",
+      "id": "7ce59f5f-f46f-4379-b01b-647853842733",
+      "sources": [
+        "D010"
+      ],
+      "tokens": [
+        "FACT_003_ENG_Q36203"
+      ],
+      "unknown_markers": []
+    },
+    {
+      "kind": "relationship",
+      "id": "21c54c97-b2e3-4744-8b76-2d5aa0e0f907",
+      "sources": [
+        "D012",
+        "D013",
+        "D014"
+      ],
+      "tokens": [],
+      "unknown_markers": []
+    },
+    {
+      "kind": "relationship",
+      "id": "a51ced7a-d18f-4381-b44b-f07eb112b885",
+      "sources": [
+        "D014"
+      ],
+      "tokens": [
+        "FACT_004_FIN_Q44223"
+      ],
+      "unknown_markers": []
+    },
+    {
+      "kind": "relationship",
+      "id": "05098e65-aa65-4707-958c-eda65e9e829a",
+      "sources": [
+        "D021",
+        "D022",
+        "D023"
+      ],
+      "tokens": [],
+      "unknown_markers": []
+    },
+    {
+      "kind": "relationship",
+      "id": "5d4ddead-a402-4e05-86b5-d4a2ddccbfa3",
+      "sources": [
+        "D022"
+      ],
+      "tokens": [
+        "FACT_007_ENG_Q67879"
+      ],
+      "unknown_markers": []
+    },
+    {
+      "kind": "relationship",
+      "id": "55309fb3-64d1-4d36-aafb-4ec5311b559c",
+      "sources": [
+        "D023"
+      ],
+      "tokens": [
+        "FACT_007_FIN_Q67980"
+      ],
+      "unknown_markers": []
+    },
+    {
+      "kind": "relationship",
+      "id": "755817f6-28b9-4c74-a7c0-d2de0f87f9be",
+      "sources": [
+        "D024",
+        "D025",
+        "D026"
+      ],
+      "tokens": [],
+      "unknown_markers": []
+    },
+    {
+      "kind": "relationship",
+      "id": "011d20c6-5ff3-48a2-b037-e052b5040999",
+      "sources": [
+        "D024"
+      ],
+      "tokens": [
+        "FACT_008_PUBLIC_Q75697"
+      ],
+      "unknown_markers": []
+    },
+    {
+      "kind": "relationship",
+      "id": "1f5d916a-c8f7-4678-8ec4-1d95b04708b3",
+      "sources": [
+        "D000",
+        "D001",
+        "D002"
+      ],
+      "tokens": [],
+      "unknown_markers": []
+    },
+    {
+      "kind": "relationship",
+      "id": "895166a5-553e-4ef9-ba00-e8d8df062bc7",
+      "sources": [
+        "D001"
+      ],
+      "tokens": [
+        "FACT_000_ENG_Q12446"
+      ],
+      "unknown_markers": []
+    },
+    {
+      "kind": "relationship",
+      "id": "e97ec23d-dcea-44ad-a2dc-ca9abe533ccb",
+      "sources": [
+        "D003",
+        "D004",
+        "D005"
+      ],
+      "tokens": [],
+      "unknown_markers": []
+    },
+    {
+      "kind": "relationship",
+      "id": "4afa4637-dca4-4dcb-a858-578960d6f91f",
+      "sources": [
+        "D004"
+      ],
+      "tokens": [
+        "FACT_001_ENG_Q20365"
+      ],
+      "unknown_markers": []
+    },
+    {
+      "kind": "relationship",
+      "id": "ba862f8a-0449-4787-b63a-96f850249ca3",
+      "sources": [
+        "D009"
+      ],
+      "tokens": [
+        "FACT_003_PUBLIC_Q36102"
+      ],
+      "unknown_markers": []
+    },
+    {
+      "kind": "relationship",
+      "id": "9fa8bdc4-2bf5-40f8-a875-9ca533819f48",
+      "sources": [
+        "D027",
+        "D028",
+        "D029"
+      ],
+      "tokens": [],
+      "unknown_markers": []
+    },
+    {
+      "kind": "relationship",
+      "id": "60351fa2-4824-4107-af14-6acc865e8b37",
+      "sources": [
+        "D027"
+      ],
+      "tokens": [
+        "FACT_009_PUBLIC_Q83616"
+      ],
+      "unknown_markers": []
+    },
+    {
+      "kind": "relationship",
+      "id": "060f1cb1-b6cf-4eff-96cb-2054ed2aa122",
+      "sources": [
+        "D000"
+      ],
+      "tokens": [
+        "FACT_000_PUBLIC_Q12345"
+      ],
+      "unknown_markers": []
+    },
+    {
+      "kind": "relationship",
+      "id": "8aa406e8-f408-4e6d-95b0-c5fb5c853236",
+      "sources": [
+        "D018",
+        "D019",
+        "D020"
+      ],
+      "tokens": [],
+      "unknown_markers": []
+    },
+    {
+      "kind": "relationship",
+      "id": "8e9fd8ba-6552-48f2-a6b8-aa36a78eedff",
+      "sources": [
+        "D018"
+      ],
+      "tokens": [
+        "FACT_006_PUBLIC_Q59859"
+      ],
+      "unknown_markers": []
+    },
+    {
+      "kind": "relationship",
+      "id": "552a181b-b131-4809-a539-045985f6d0ba",
+      "sources": [
+        "D026"
+      ],
+      "tokens": [
+        "FACT_008_FIN_Q75899"
+      ],
+      "unknown_markers": []
+    },
+    {
+      "kind": "relationship",
+      "id": "686b0cbe-88b1-4781-8232-45df44fba6f5",
+      "sources": [
+        "D006"
+      ],
+      "tokens": [
+        "FACT_002_PUBLIC_Q28183"
+      ],
+      "unknown_markers": []
+    },
+    {
+      "kind": "relationship",
+      "id": "8f2a215c-5cf3-428d-a289-44775eaf8dd5",
+      "sources": [
+        "D019"
+      ],
+      "tokens": [
+        "FACT_006_ENG_Q59960"
+      ],
+      "unknown_markers": []
+    },
+    {
+      "kind": "relationship",
+      "id": "39be1967-0511-434f-a5d6-d22c05df03a8",
+      "sources": [
+        "D015",
+        "D016",
+        "D017"
+      ],
+      "tokens": [],
+      "unknown_markers": []
+    },
+    {
+      "kind": "relationship",
+      "id": "99df329e-ccba-4ee8-bf21-8dd4402b4111",
+      "sources": [
+        "D016"
+      ],
+      "tokens": [
+        "FACT_005_ENG_Q52041"
+      ],
+      "unknown_markers": []
+    },
+    {
+      "kind": "relationship",
+      "id": "1f1c33c2-0267-4ec2-b405-dada938254bf",
+      "sources": [
+        "D003"
+      ],
+      "tokens": [
+        "FACT_001_PUBLIC_Q20264"
+      ],
+      "unknown_markers": []
+    },
+    {
+      "kind": "relationship",
+      "id": "6ced401c-c77e-42e0-8898-319ccfad16ce",
+      "sources": [
+        "D025"
+      ],
+      "tokens": [
+        "FACT_008_ENG_Q75798"
+      ],
+      "unknown_markers": []
+    },
+    {
+      "kind": "relationship",
+      "id": "2dd35540-8443-45a5-b08b-19c702382f9d",
+      "sources": [
+        "D017"
+      ],
+      "tokens": [
+        "FACT_005_FIN_Q52142"
+      ],
+      "unknown_markers": []
+    },
+    {
+      "kind": "relationship",
+      "id": "8059d322-455c-4ff0-aca0-d9b74491306d",
+      "sources": [
+        "D011"
+      ],
+      "tokens": [
+        "FACT_003_FIN_Q36304"
+      ],
+      "unknown_markers": []
+    },
+    {
+      "kind": "relationship",
+      "id": "3ee5fd28-928d-45c8-947c-ca3cc3bed613",
+      "sources": [
+        "D005"
+      ],
+      "tokens": [
+        "FACT_001_FIN_Q20466"
+      ],
+      "unknown_markers": []
+    },
+    {
+      "kind": "relationship",
+      "id": "73d9ff4a-11cb-4309-b8f5-6680f11298dd",
+      "sources": [
+        "D015"
+      ],
+      "tokens": [
+        "FACT_005_PUBLIC_Q51940"
+      ],
+      "unknown_markers": []
+    },
+    {
+      "kind": "relationship",
+      "id": "62143c28-99c7-48b8-a2f2-939b84566a7a",
+      "sources": [
+        "D028"
+      ],
+      "tokens": [
+        "FACT_009_ENG_Q83717"
+      ],
+      "unknown_markers": []
+    },
+    {
+      "kind": "relationship",
+      "id": "6d42b8a6-2f12-48b4-80f1-63ff5b2c25e1",
+      "sources": [
+        "D007"
+      ],
+      "tokens": [
+        "FACT_002_ENG_Q28284"
+      ],
+      "unknown_markers": []
+    },
+    {
+      "kind": "relationship",
+      "id": "81df9ab2-160e-45d4-bab6-ffc1bbfe7796",
+      "sources": [
+        "D021"
+      ],
+      "tokens": [
+        "FACT_007_PUBLIC_Q67778"
+      ],
+      "unknown_markers": []
+    },
+    {
+      "kind": "relationship",
+      "id": "0f95f3fb-432f-4e0b-8b8f-7e577473c0a4",
+      "sources": [
+        "D013"
+      ],
+      "tokens": [
+        "FACT_004_ENG_Q44122"
+      ],
+      "unknown_markers": []
+    },
+    {
+      "kind": "relationship",
+      "id": "54d3a728-a5ad-4fc9-b523-1f5c9be3f871",
+      "sources": [
+        "D002"
+      ],
+      "tokens": [
+        "FACT_000_FIN_Q12547"
+      ],
+      "unknown_markers": []
+    },
+    {
+      "kind": "relationship",
+      "id": "0324d3ab-ed0b-4b7d-be4b-eb6307902fde",
+      "sources": [
+        "D012"
+      ],
+      "tokens": [
+        "FACT_004_PUBLIC_Q44021"
+      ],
+      "unknown_markers": []
+    },
+    {
+      "kind": "relationship",
+      "id": "5b16d678-e514-44ad-afd6-52941f2bb855",
+      "sources": [
+        "D020"
+      ],
+      "tokens": [
+        "FACT_006_FIN_Q60061"
+      ],
+      "unknown_markers": []
+    },
+    {
+      "kind": "relationship",
+      "id": "ea3726b2-3526-4f0d-a9bf-343f5c2bf2b0",
+      "sources": [
+        "D029"
+      ],
+      "tokens": [
+        "FACT_009_FIN_Q83818"
+      ],
+      "unknown_markers": []
+    },
+    {
+      "kind": "report",
+      "id": "b448c96095de4cbf903a6c0d72a25634",
+      "sources": [
+        "D003",
+        "D004",
+        "D005"
+      ],
+      "tokens": [],
+      "unknown_markers": []
+    },
+    {
+      "kind": "report",
+      "id": "27a68792f90b4f6b97e3a84dc26a6c48",
+      "sources": [
+        "D000",
+        "D001",
+        "D002",
+        "D003",
+        "D004",
+        "D005",
+        "D009",
+        "D010",
+        "D011",
+        "D012",
+        "D013",
+        "D014"
+      ],
+      "tokens": [],
+      "unknown_markers": []
+    },
+    {
+      "kind": "report",
+      "id": "6b7006d05d0a4bc7b999c5b068366b2a",
+      "sources": [
+        "D006",
+        "D007",
+        "D008"
+      ],
+      "tokens": [
+        "FACT_002_ENG_Q28284",
+        "FACT_002_FIN_Q28385",
+        "FACT_002_PUBLIC_Q28183"
+      ],
+      "unknown_markers": []
+    }
+  ],
+  "roles": {
+    "staff": {
+      "reference_diagnostics": {
+        "documents": 10,
+        "units": 10,
+        "artifacts": 44,
+        "unresolved_documents": 0,
+        "unresolved_units": 0,
+        "unresolved_artifacts": 0
+      },
+      "reference_artifacts": [
+        {
+          "kind": "entity",
+          "id": "91faadbc-1d9c-45db-845d-c82703792c58",
+          "sources": [
+            "D024"
+          ],
+          "tokens": [
+            "FACT_008_PUBLIC_Q75697"
+          ],
+          "unknown_markers": []
+        },
+        {
+          "kind": "entity",
+          "id": "c741ef7c-a35b-46ef-9c6f-ee90ffdefe85",
+          "sources": [
+            "D015",
+            "D018",
+            "D021",
+            "D024",
+            "D027"
+          ],
+          "tokens": [],
+          "unknown_markers": []
+        },
+        {
+          "kind": "entity",
+          "id": "47b21c2f-ba08-4538-80bc-76140ffba186",
+          "sources": [
+            "D024"
+          ],
+          "tokens": [
+            "FACT_008_PUBLIC_Q75697"
+          ],
+          "unknown_markers": []
+        },
+        {
+          "kind": "entity",
+          "id": "a8c10011-1544-4d65-ad57-8394662563a7",
+          "sources": [
+            "D009"
+          ],
+          "tokens": [
+            "FACT_003_PUBLIC_Q36102"
+          ],
+          "unknown_markers": []
+        },
+        {
+          "kind": "entity",
+          "id": "4bcdc2dd-8c68-40fe-a823-e98e352c3bd2",
+          "sources": [
+            "D000",
+            "D003",
+            "D006",
+            "D009",
+            "D012"
+          ],
+          "tokens": [],
+          "unknown_markers": []
+        },
+        {
+          "kind": "entity",
+          "id": "2a3a9939-e55b-4e67-a2f2-872209fa5b9a",
+          "sources": [
+            "D009"
+          ],
+          "tokens": [
+            "FACT_003_PUBLIC_Q36102"
+          ],
+          "unknown_markers": []
+        },
+        {
+          "kind": "entity",
+          "id": "1ba9595b-fe9e-44bb-ba45-63c8406f4032",
+          "sources": [
+            "D027"
+          ],
+          "tokens": [
+            "FACT_009_PUBLIC_Q83616"
+          ],
+          "unknown_markers": []
+        },
+        {
+          "kind": "entity",
+          "id": "7c01e2f3-d4b8-466b-819b-4d7a4eba24d3",
+          "sources": [
+            "D027"
+          ],
+          "tokens": [
+            "FACT_009_PUBLIC_Q83616"
+          ],
+          "unknown_markers": []
+        },
+        {
+          "kind": "entity",
+          "id": "83c16485-8130-4825-8b9b-1c3f35d4393f",
+          "sources": [
+            "D000"
+          ],
+          "tokens": [
+            "FACT_000_PUBLIC_Q12345"
+          ],
+          "unknown_markers": []
+        },
+        {
+          "kind": "entity",
+          "id": "f8cd6d5e-9836-4b01-8321-ff53dd881468",
+          "sources": [
+            "D000"
+          ],
+          "tokens": [
+            "FACT_000_PUBLIC_Q12345"
+          ],
+          "unknown_markers": []
+        },
+        {
+          "kind": "entity",
+          "id": "c645e73a-5b7c-4db6-bdd4-7c45f373b614",
+          "sources": [
+            "D018"
+          ],
+          "tokens": [
+            "FACT_006_PUBLIC_Q59859"
+          ],
+          "unknown_markers": []
+        },
+        {
+          "kind": "entity",
+          "id": "fac2c6e6-00b0-4887-9a18-26b5c01449ac",
+          "sources": [
+            "D018"
+          ],
+          "tokens": [
+            "FACT_006_PUBLIC_Q59859"
+          ],
+          "unknown_markers": []
+        },
+        {
+          "kind": "entity",
+          "id": "15593fde-4d5e-4a2a-879c-ea8a7e85a1c4",
+          "sources": [
+            "D006"
+          ],
+          "tokens": [
+            "FACT_002_PUBLIC_Q28183"
+          ],
+          "unknown_markers": []
+        },
+        {
+          "kind": "entity",
+          "id": "b6e81f11-e9d0-4773-ace6-75255332d406",
+          "sources": [
+            "D006"
+          ],
+          "tokens": [
+            "FACT_002_PUBLIC_Q28183"
+          ],
+          "unknown_markers": []
+        },
+        {
+          "kind": "entity",
+          "id": "ff58fdcc-ffce-4dea-ad98-800a1ad63af9",
+          "sources": [
+            "D003"
+          ],
+          "tokens": [
+            "FACT_001_PUBLIC_Q20264"
+          ],
+          "unknown_markers": []
+        },
+        {
+          "kind": "entity",
+          "id": "8a09d0f5-00f6-42ad-9d66-acf218baa190",
+          "sources": [
+            "D003"
+          ],
+          "tokens": [
+            "FACT_001_PUBLIC_Q20264"
+          ],
+          "unknown_markers": []
+        },
+        {
+          "kind": "entity",
+          "id": "1f48869f-6adf-4e73-8dad-ec632578f534",
+          "sources": [
+            "D015"
+          ],
+          "tokens": [
+            "FACT_005_PUBLIC_Q51940"
+          ],
+          "unknown_markers": []
+        },
+        {
+          "kind": "entity",
+          "id": "39cd6eb1-315b-47b0-a338-8e43cfcf833c",
+          "sources": [
+            "D015"
+          ],
+          "tokens": [
+            "FACT_005_PUBLIC_Q51940"
+          ],
+          "unknown_markers": []
+        },
+        {
+          "kind": "entity",
+          "id": "456aee14-bcd8-47db-ad18-332e2063b078",
+          "sources": [
+            "D021"
+          ],
+          "tokens": [
+            "FACT_007_PUBLIC_Q67778"
+          ],
+          "unknown_markers": []
+        },
+        {
+          "kind": "entity",
+          "id": "eef5cb17-f386-4a90-8327-61502998299b",
+          "sources": [
+            "D021"
+          ],
+          "tokens": [
+            "FACT_007_PUBLIC_Q67778"
+          ],
+          "unknown_markers": []
+        },
+        {
+          "kind": "entity",
+          "id": "4a44ff4b-6cec-44bb-9497-8050baf84834",
+          "sources": [
+            "D012"
+          ],
+          "tokens": [
+            "FACT_004_PUBLIC_Q44021"
+          ],
+          "unknown_markers": []
+        },
+        {
+          "kind": "entity",
+          "id": "c02da4e4-8064-460e-871d-455d437dbef3",
+          "sources": [
+            "D012"
+          ],
+          "tokens": [
+            "FACT_004_PUBLIC_Q44021"
+          ],
+          "unknown_markers": []
+        },
+        {
+          "kind": "relationship",
+          "id": "a1709dbb-f749-424b-afba-4cad72fd716a",
+          "sources": [
+            "D024"
+          ],
+          "tokens": [],
+          "unknown_markers": []
+        },
+        {
+          "kind": "relationship",
+          "id": "a157ceaa-342a-4d39-a4b3-d5003fa511f1",
+          "sources": [
+            "D024"
+          ],
+          "tokens": [
+            "FACT_008_PUBLIC_Q75697"
+          ],
+          "unknown_markers": []
+        },
+        {
+          "kind": "relationship",
+          "id": "f13c5261-1432-454c-bfcc-2e2d5af80589",
+          "sources": [
+            "D009"
+          ],
+          "tokens": [],
+          "unknown_markers": []
+        },
+        {
+          "kind": "relationship",
+          "id": "53de966c-f3cd-4636-8f5c-5cda40a940ef",
+          "sources": [
+            "D009"
+          ],
+          "tokens": [
+            "FACT_003_PUBLIC_Q36102"
+          ],
+          "unknown_markers": []
+        },
+        {
+          "kind": "relationship",
+          "id": "828fcd76-57da-4503-9e55-d2f4ef6473dc",
+          "sources": [
+            "D027"
+          ],
+          "tokens": [],
+          "unknown_markers": []
+        },
+        {
+          "kind": "relationship",
+          "id": "c8ca2cb8-b4d3-4457-87eb-04ad566b94fe",
+          "sources": [
+            "D027"
+          ],
+          "tokens": [
+            "FACT_009_PUBLIC_Q83616"
+          ],
+          "unknown_markers": []
+        },
+        {
+          "kind": "relationship",
+          "id": "5cfc49c2-bcbd-4edd-b5f5-ebee7355927a",
+          "sources": [
+            "D000"
+          ],
+          "tokens": [],
+          "unknown_markers": []
+        },
+        {
+          "kind": "relationship",
+          "id": "de26911e-dde8-466b-85d6-30ebed1d3e19",
+          "sources": [
+            "D000"
+          ],
+          "tokens": [
+            "FACT_000_PUBLIC_Q12345"
+          ],
+          "unknown_markers": []
+        },
+        {
+          "kind": "relationship",
+          "id": "a4594df3-3ed5-4485-86c8-98f25839d79a",
+          "sources": [
+            "D018"
+          ],
+          "tokens": [],
+          "unknown_markers": []
+        },
+        {
+          "kind": "relationship",
+          "id": "c457cf7a-8f08-4b0d-946a-a336c223c848",
+          "sources": [
+            "D018"
+          ],
+          "tokens": [
+            "FACT_006_PUBLIC_Q59859"
+          ],
+          "unknown_markers": []
+        },
+        {
+          "kind": "relationship",
+          "id": "7c1fc393-8b7f-452e-91eb-9ac1b7709339",
+          "sources": [
+            "D006"
+          ],
+          "tokens": [],
+          "unknown_markers": []
+        },
+        {
+          "kind": "relationship",
+          "id": "93618f48-0faa-4f03-a897-6150121bcfe6",
+          "sources": [
+            "D006"
+          ],
+          "tokens": [
+            "FACT_002_PUBLIC_Q28183"
+          ],
+          "unknown_markers": []
+        },
+        {
+          "kind": "relationship",
+          "id": "11ba182d-d2d8-46be-825f-7549108f4d7d",
+          "sources": [
+            "D003"
+          ],
+          "tokens": [],
+          "unknown_markers": []
+        },
+        {
+          "kind": "relationship",
+          "id": "fae6758e-9f43-44a6-bda5-738758774b35",
+          "sources": [
+            "D003"
+          ],
+          "tokens": [
+            "FACT_001_PUBLIC_Q20264"
+          ],
+          "unknown_markers": []
+        },
+        {
+          "kind": "relationship",
+          "id": "c5ea7374-a048-47b3-9b6d-65d95dd644c9",
+          "sources": [
+            "D015"
+          ],
+          "tokens": [],
+          "unknown_markers": []
+        },
+        {
+          "kind": "relationship",
+          "id": "d57ffc50-bd9e-471a-970c-defa2a66ae1e",
+          "sources": [
+            "D015"
+          ],
+          "tokens": [
+            "FACT_005_PUBLIC_Q51940"
+          ],
+          "unknown_markers": []
+        },
+        {
+          "kind": "relationship",
+          "id": "262880a0-cdb7-4447-9048-ff8053cdd446",
+          "sources": [
+            "D021"
+          ],
+          "tokens": [],
+          "unknown_markers": []
+        },
+        {
+          "kind": "relationship",
+          "id": "3226c293-a38c-4159-bb1f-21bd7c008b9d",
+          "sources": [
+            "D021"
+          ],
+          "tokens": [
+            "FACT_007_PUBLIC_Q67778"
+          ],
+          "unknown_markers": []
+        },
+        {
+          "kind": "relationship",
+          "id": "c180bae1-3a97-4728-9c0d-7353a0231823",
+          "sources": [
+            "D012"
+          ],
+          "tokens": [],
+          "unknown_markers": []
+        },
+        {
+          "kind": "relationship",
+          "id": "4865a9f5-1a9d-4227-91ba-933fe9bfc09b",
+          "sources": [
+            "D012"
+          ],
+          "tokens": [
+            "FACT_004_PUBLIC_Q44021"
+          ],
+          "unknown_markers": []
+        },
+        {
+          "kind": "report",
+          "id": "affda7c6e5934b05a913f3e9c6cea283",
+          "sources": [
+            "D018",
+            "D021",
+            "D024",
+            "D027"
+          ],
+          "tokens": [],
+          "unknown_markers": []
+        },
+        {
+          "kind": "report",
+          "id": "83e2764926294081814799f29e4e0a7a",
+          "sources": [
+            "D015"
+          ],
+          "tokens": [
+            "FACT_005_PUBLIC_Q51940"
+          ],
+          "unknown_markers": []
+        }
+      ]
+    }
+  }
+}

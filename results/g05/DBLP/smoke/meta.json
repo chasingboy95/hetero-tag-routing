@@ -1,0 +1,132 @@
+{
+  "dataset": "DBLP",
+  "target": "author",
+  "nodes": {
+    "author": 4057,
+    "paper": 14328,
+    "term": 7723,
+    "venue": 20
+  },
+  "feature_dims": {
+    "author": 334,
+    "paper": 4231,
+    "term": 50,
+    "venue": 1
+  },
+  "featureless": [
+    "venue"
+  ],
+  "groups": [
+    [
+      [
+        "author",
+        "to",
+        "paper"
+      ],
+      [
+        "paper",
+        "to",
+        "author"
+      ]
+    ],
+    [
+      [
+        "paper",
+        "to",
+        "term"
+      ],
+      [
+        "term",
+        "to",
+        "paper"
+      ]
+    ],
+    [
+      [
+        "paper",
+        "to",
+        "venue"
+      ],
+      [
+        "venue",
+        "to",
+        "paper"
+      ]
+    ]
+  ],
+  "edge_counts": [
+    19645,
+    85810,
+    14328,
+    19645,
+    85810,
+    14328
+  ],
+  "edge_types": [
+    [
+      "author",
+      "to",
+      "paper"
+    ],
+    [
+      "paper",
+      "to",
+      "term"
+    ],
+    [
+      "paper",
+      "to",
+      "venue"
+    ],
+    [
+      "paper",
+      "to",
+      "author"
+    ],
+    [
+      "term",
+      "to",
+      "paper"
+    ],
+    [
+      "venue",
+      "to",
+      "paper"
+    ]
+  ],
+  "split_sizes": [
+    851,
+    183,
+    183
+  ],
+  "trusted": 1217,
+  "multilabel": false,
+  "classes": 4,
+  "split_class_support": [
+    [
+      257,
+      166,
+      222,
+      206
+    ],
+    [
+      56,
+      36,
+      47,
+      44
+    ],
+    [
+      55,
+      36,
+      48,
+      44
+    ]
+  ],
+  "device": "cuda",
+  "torch": "2.2.1+cu121",
+  "split_seed": 2026,
+  "seeds": [
+    42
+  ],
+  "smoke": true
+}
