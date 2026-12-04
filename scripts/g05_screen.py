@@ -27,6 +27,9 @@ def split_labels(y, trusted):
 
 def load_graph(name,root,device):
     from torch_geometric.datasets import HGBDataset
+    if name.upper() == "DBLP":
+        from prepare_hgb_offline import install_dblp
+        install_dblp(root)
     data=HGBDataset(str(root),name=name)[0]
     target=[t for t in data.node_types if "y" in data[t] and "train_mask" in data[t]]
     if len(target)!=1: raise ValueError(f"Unexpected targets {target}")
