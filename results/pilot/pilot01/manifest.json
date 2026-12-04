@@ -1,0 +1,47 @@
+{
+  "graphrag": "2.7.0",
+  "models": {
+    "GRAPHRAG_API_BASE": "https://ws-5vwhgn305ldbekkd.cn-beijing.maas.aliyuncs.com/compatible-mode/v1",
+    "GRAPHRAG_CHAT_MODEL": "qwen3.8-flash",
+    "GRAPHRAG_EMBEDDING_MODEL": "text-embedding-v3",
+    "GRAPHRAG_EMBEDDING_DIM": "1024"
+  },
+  "preflight_usage": {
+    "chat_usage": {
+      "completion_tokens": 40,
+      "prompt_tokens": 72,
+      "total_tokens": 112,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 32,
+        "rejected_prediction_tokens": null,
+        "text_tokens": 40,
+        "image_tokens": null,
+        "video_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cached_tokens": 0,
+        "text_tokens": 72,
+        "image_tokens": null,
+        "video_tokens": null
+      }
+    },
+    "embedding_usage": {
+      "completion_tokens": 0,
+      "prompt_tokens": 8,
+      "total_tokens": 8,
+      "completion_tokens_details": null,
+      "prompt_tokens_details": null
+    }
+  },
+  "packages": {
+    "litellm": "1.100.1",
+    "openai": "2.54.0",
+    "pandas": "3.0.6",
+    "pyarrow": "25.0.1",
+    "graphrag": "2.7.0"
+  },
+  "config": "cold standard, no gleaning, fixed roles, synthetic only"
+}

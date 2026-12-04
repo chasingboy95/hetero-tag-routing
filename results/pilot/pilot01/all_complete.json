@@ -1,0 +1,8 @@
+{
+  "role": "all",
+  "cost_status": "recovered_partial_not_cold",
+  "documents": 30,
+  "wall_seconds": null,
+  "recovery_seconds": 163.61848980933428,
+  "output_bytes": 772624
+}
