@@ -12,11 +12,11 @@ def seed_all(s):
     random.seed(s); np.random.seed(s); torch.manual_seed(s)
     if torch.cuda.is_available(): torch.cuda.manual_seed_all(s)
 
-def split_labels(y, trusted):
+def split_labels(y, trusted, split_seed=2026):
     ids=np.flatnonzero(trusted)
     strat=y[ids] if y.ndim==1 else None
-    tr, rem=train_test_split(ids,test_size=.30,random_state=2026,stratify=strat)
-    va,te=train_test_split(rem,test_size=.5,random_state=2026,
+    tr, rem=train_test_split(ids,test_size=.30,random_state=split_seed,stratify=strat)
+    va,te=train_test_split(rem,test_size=.5,random_state=split_seed,
                             stratify=y[rem] if y.ndim==1 else None)
     for ix in (tr,va,te):
         if y.ndim==1 and len(np.unique(y[ix]))!=len(np.unique(y[ids])):
@@ -25,7 +25,7 @@ def split_labels(y, trusted):
             raise ValueError("Missing positive or negative multilabel support")
     return tr,va,te
 
-def load_graph(name,root,device):
+def load_graph(name,root,device,*,split_seed=2026):
     from torch_geometric.datasets import HGBDataset
     from prepare_hgb_offline import install_hgb
     install_hgb(root, name)
@@ -62,7 +62,7 @@ def load_graph(name,root,device):
     # Erase all potentially randomized official test labels before any analysis.
     y[~trusted]=-1
     if y.ndim==1 and (y[trusted]<0).any(): raise ValueError("Invalid trusted labels")
-    split=split_labels(y,trusted)
+    split=split_labels(y,trusted,split_seed)
     if y.ndim==1 and not np.array_equal(np.unique(y[trusted]),np.arange(len(np.unique(y[trusted])))):
         raise ValueError("Non-contiguous class labels")
     c=y.shape[1] if y.ndim==2 else len(np.unique(y[trusted]))
@@ -128,10 +128,10 @@ def correct(z,y):
 def masks_for(m):
     full=tuple(range(m))
     return sorted(set([(),full]+[(i,) for i in full]+[tuple(j for j in full if j!=i) for i in full]+list(itertools.combinations(full,2))),key=lambda x:(len(x),x))
-def train(graph,mode,masked,seed,h,lr,drop,epochs,patience):
+def train(graph,mode,masked,seed,h,lr,drop,epochs,patience,*,model_factory=Diagnostic):
     xs,dims,edges,groups,idx,y,split,c,_,_=graph
     tr,va,_=map(lambda x:torch.as_tensor(x,device=y.device),split)
-    seed_all(seed); model=Diagnostic(dims,edges,groups,h,c,drop,mode).to(y.device)
+    seed_all(seed); model=model_factory(dims,edges,groups,h,c,drop,mode).to(y.device)
     opt=torch.optim.AdamW(model.parameters(),lr=lr,weight_decay=.0005)
     full=tuple(range(len(groups))); best=-1; state=None; wait=0; best_epoch=0
     for epoch in range(epochs):
