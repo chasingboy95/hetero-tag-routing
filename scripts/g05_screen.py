@@ -202,6 +202,7 @@ def main():
     p.add_argument("--root",default="data/hgb");p.add_argument("--out",default="results/g05")
     p.add_argument("--device",default="cuda" if torch.cuda.is_available() else "cpu")
     p.add_argument("--inspect",action="store_true");p.add_argument("--smoke",action="store_true")
+    p.add_argument("--core-only",action="store_true",help="Skip path-deficient independent baselines")
     p.add_argument("--seeds",type=int,nargs="+",default=[42,43,44])
     a=p.parse_args(); torch.set_num_threads(min(8,torch.get_num_threads()))
     graph=load_graph(a.dataset,Path(a.root),torch.device(a.device));meta=graph[-1]
@@ -215,6 +216,7 @@ def main():
     ps=[];hs=[];rs=[];trials=[]
     grid=list(itertools.product([64,128],[.005,.01],[.3,.5])) if not a.smoke else [(32,.01,.3)]
     configs=[("mlp",False),("coupled",False),("independent",False),("coupled",True),("independent",True)]
+    if a.core_only: configs=[x for x in configs if x[0]!="independent"]
     for seed in a.seeds:
         for mode,masked in configs:
             best=-1; chosen=None; t0=time.perf_counter()
