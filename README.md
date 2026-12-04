@@ -1,33 +1,35 @@
-# Heterophilic TAG routing
+# GraphRAG authorization consistency — feasibility audit
 
-Research code for task-aligned text embeddings and spectral/semantic graph propagation on heterophilic text-attributed graphs. The original V1 and the current V2 factorial experiment are retained; the final model is not yet selected.
+Previous SemanticRouted research is preserved at [archive/hetero-tag-routing-final-2026-12-04](https://github.com/chasingboy95/hetero-tag-routing/tree/archive/hetero-tag-routing-final-2026-12-04), commit 6beae5dcef6334508618068b081feb757de94294. No history rewritten.
 
-## Setup
+## Stage 0 (no GPU, no dependencies)
+```bash
+node src/stage0.mjs
+```
+Deterministic controlled corpus and abstract baseline comparison. These are constructed counterexamples, not results from a real GraphRAG system. See [protocol](docs/PROTOCOL.md).
 
-Use Python 3.11 and install a PyTorch build appropriate for your GPU/CUDA runtime before installing the remaining dependencies. The exact GPU PyTorch/PyG versions have not been recorded; capture them with `python -m pip freeze`. NumPy 1.26.4 avoids the previously observed PyTorch NumPy-ABI conflict.
+## Stage 1 (actual Microsoft GraphRAG exports)
+```bash
+python -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt graphrag
+python scripts/prepare_workspaces.py
+for role in all staff engineering finance management; do
+  graphrag init --root "workspaces/$role"
+done
+```
+Configure identical local/authorized model and embedding settings in each workspace per official docs; do not commit credentials. Ensure input/output directories match script conventions. Record installed version and config with secrets redacted; use fresh roots and independent caches. Indexing consumes model calls, so start with a small workspace if needed. 
+```bash
+bash scripts/index_workspaces.sh
+python scripts/audit_exports.py
+du -sh workspaces/*/output
+```
+Stage 1 reports artifact-level exact-marker exposure and reference marker recall, not end-to-end question leakage. The script has not been validated against actual generated parquet exports yet; schema mismatches fail explicitly. Optional paired query probe (30 model query calls by default):
 
 ```bash
-git lfs install
-git lfs pull
-python -m pip install -r requirements.txt
-python scripts/check_repo.py
+python scripts/query_pairs.py --method local --limit 10
 ```
 
-Run commands from the repository root. Existing data and embeddings are stored in Git LFS; do not replace pointers with empty files. See [experiment commands](docs/EXPERIMENTS.md), [result index](docs/RESULTS.md), and [archive](docs/ARCHIVE.md).
+This uses unfiltered shared vs authorized-only indexes, with a same-reference repeat, not actual ACL-filtered native retrieval. Inspect raw stdout before interpreting exact marker counts. Second configuration/framework and actual ACL query enforcement remain required before making a research claim. No model or purifier implemented.
 
-## Layout
-
-- `src/`: models, datasets, graph building, shared training and metrics
-- `experiments/`: main, baselines, ablations, motivation, analysis, active factorial
-- `scripts/`: dataset preparation, embedding extraction, plotting, static checks
-- `results/`: retained paper-related results, including completed factorial runs
-- `logs/`: local working outputs (original factorial CLI paths unchanged)
-- `figs/`: existing paper figures
-
-## Factorial experiment
-
-```bash
-python -u run_hybrid_v2_factorial.py --datasets Roman-Empire --num_splits 3 --epochs 300 --projection_epochs 100 --projection_dim 128 --hidden_dim 128 --knn_k 10 --min_sim 0.75 --keep_ratio 0.5 --hybrid_mix 0.5 --gate_bias -3.0 --device cuda --out_dir logs/hybrid_v2_Roman-Empire --resume
-```
-
-The three completed pilot runs are stored under `results/factorial/`. To resume an archived run, restore it to the original `logs/hybrid_v2_<dataset>` path as documented in EXPERIMENTS.md. The old root-level factorial entry and output configuration remain compatible. No architecture or training settings were intentionally changed in the cleanup.
+Cold index cost is recorded in index_wall_seconds.csv; provider token counts are not collected automatically. Do not commit secrets or provider logs.

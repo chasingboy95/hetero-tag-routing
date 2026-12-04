@@ -1,0 +1,2 @@
+# Stage 0
+Executed deterministic simulator functions in a JavaScript runtime. Regenerate full per-query rows with node src/stage0.mjs. These are structural counterexamples, not observed leakage from Microsoft GraphRAG, not LLM answers, and materialization counts are abstract work units, not measured API calls, tokens or latency. The oracle fact-provenance baseline has exact fact-level labels and zero summary work; it does not reproduce generated summaries. No algorithm is proposed.

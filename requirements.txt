@@ -1,9 +1,2 @@
-# Install a CUDA-compatible PyTorch build for your environment first.
-# Pin NumPy for the existing PyTorch 1.x-ABI GPU environment.
-numpy==1.26.4
-torch
-torch-geometric
-tqdm
-matplotlib
-requests
-huggingface-hub
+pandas>=2.2,<4
+pyarrow>=16

@@ -1,4 +1,0 @@
-
-=== SemanticRouted (L=4): Amazon-Ratings (Nodes: 24492, Splits: 10) ===
-SemanticRouted (L=4) |  56.76% ± 0.69%
-[Mean Routing Gates (Self, Orig_LP, Orig_HP, Sem_LP)] [0.134, 0.15, 0.494, 0.222]
