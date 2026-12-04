@@ -33,10 +33,13 @@ class TypedAttention(Diagnostic):
         )
         self.head_dim = hidden // self.heads
 
-    def forward(self, xs, idx, mask):
+    def forward(self, xs, idx, mask, *, attention=False):
         h = torch.cat([F.relu(p(x)) for p, x in zip(self.proj, xs.values())])
         active = [i for group in mask for i in self.groups[group]]
         dst = torch.cat([self.targets[i] for i in active]) if active else None
+        if attention and mask != tuple(range(len(self.groups))):
+            raise ValueError("Attention summaries require the full graph")
+        summaries = []
         for layer in range(2):
             out = self.selfs[layer](h)
             if active:
@@ -56,12 +59,34 @@ class TypedAttention(Diagnostic):
                 max_score.scatter_reduce_(0, index, score.detach(), reduce="amax")
                 weight = (score - max_score[dst]).exp()
                 denominator = score.new_zeros(shape).index_add_(0, dst, weight)
-                attended = torch.zeros_like(q).index_add_(
-                    0, dst, v * (weight / denominator[dst]).unsqueeze(-1)
-                )
+                weight = weight / denominator[dst]
+                attended = torch.zeros_like(q).index_add_(0, dst, v * weight.unsqueeze(-1))
+                if attention:
+                    summaries.append(self.summarize_attention(weight, idx, len(h)))
                 out = out + attended.flatten(1)
             h = F.dropout(F.relu(out), self.drop, training=self.training)
-        return self.out(h[idx])
+        logits = self.out(h[idx])
+        if attention:
+            return logits, torch.stack(summaries)
+        return logits
+
+    def summarize_attention(self, weight, idx, node_count):
+        """Return [relation group, target node, head, (mass, normalized entropy, degree)]."""
+        summaries = []
+        start = 0
+        for group in self.groups:
+            dst = torch.cat([self.targets[i] for i in group])
+            p = weight[start:start + len(dst)]
+            start += len(dst)
+            mass = p.new_zeros((node_count, self.heads)).index_add_(0, dst, p)[idx]
+            p_log_p = p * p.clamp_min(torch.finfo(p.dtype).tiny).log()
+            summation = p.new_zeros((node_count, self.heads)).index_add_(0, dst, p_log_p)[idx]
+            degree = torch.bincount(dst, minlength=node_count)[idx, None].expand_as(mass)
+            safe_mass = mass.clamp_min(torch.finfo(p.dtype).tiny)
+            entropy = (safe_mass.log() - summation / safe_mass) / degree.clamp_min(2).log()
+            entropy = entropy.clamp(0, 1).masked_fill((degree < 2) | (mass <= 0), torch.nan)
+            summaries.append(torch.stack((mass, entropy, degree.to(mass.dtype)), dim=-1))
+        return torch.stack(summaries)
 
 
 def utilities(logits, labels):
@@ -241,3 +266,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+
