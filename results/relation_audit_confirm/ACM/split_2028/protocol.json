@@ -1,0 +1,206 @@
+{
+  "device": "cuda",
+  "draws": 20000,
+  "epochs": 150,
+  "graph": {
+    "classes": 3,
+    "dataset": "ACM",
+    "edge_counts": [
+      5343,
+      5343,
+      9949,
+      9949,
+      3025,
+      3025,
+      255619,
+      255619
+    ],
+    "edge_types": [
+      [
+        "paper",
+        "cite",
+        "paper"
+      ],
+      [
+        "paper",
+        "ref",
+        "paper"
+      ],
+      [
+        "paper",
+        "to",
+        "author"
+      ],
+      [
+        "author",
+        "to",
+        "paper"
+      ],
+      [
+        "paper",
+        "to",
+        "subject"
+      ],
+      [
+        "subject",
+        "to",
+        "paper"
+      ],
+      [
+        "paper",
+        "to",
+        "term"
+      ],
+      [
+        "term",
+        "to",
+        "paper"
+      ]
+    ],
+    "feature_dims": {
+      "author": 1902,
+      "paper": 1902,
+      "subject": 1902,
+      "term": 1
+    },
+    "featureless": [
+      "term"
+    ],
+    "groups": [
+      [
+        [
+          "paper",
+          "cite",
+          "paper"
+        ],
+        [
+          "paper",
+          "ref",
+          "paper"
+        ]
+      ],
+      [
+        [
+          "paper",
+          "to",
+          "author"
+        ],
+        [
+          "author",
+          "to",
+          "paper"
+        ]
+      ],
+      [
+        [
+          "paper",
+          "to",
+          "subject"
+        ],
+        [
+          "subject",
+          "to",
+          "paper"
+        ]
+      ],
+      [
+        [
+          "paper",
+          "to",
+          "term"
+        ],
+        [
+          "term",
+          "to",
+          "paper"
+        ]
+      ]
+    ],
+    "multilabel": false,
+    "nodes": {
+      "author": 5959,
+      "paper": 3025,
+      "subject": 56,
+      "term": 1902
+    },
+    "split_class_support": [
+      [
+        196,
+        205,
+        233
+      ],
+      [
+        42,
+        44,
+        50
+      ],
+      [
+        42,
+        44,
+        51
+      ]
+    ],
+    "split_seed": 2028,
+    "split_sizes": [
+      634,
+      136,
+      137
+    ],
+    "target": "paper",
+    "trusted": 907
+  },
+  "grid": [
+    [
+      64,
+      0.005,
+      0.3
+    ],
+    [
+      64,
+      0.005,
+      0.5
+    ],
+    [
+      64,
+      0.01,
+      0.3
+    ],
+    [
+      64,
+      0.01,
+      0.5
+    ],
+    [
+      128,
+      0.005,
+      0.3
+    ],
+    [
+      128,
+      0.005,
+      0.5
+    ],
+    [
+      128,
+      0.01,
+      0.3
+    ],
+    [
+      128,
+      0.01,
+      0.5
+    ]
+  ],
+  "numpy": "1.26.4",
+  "patience": 25,
+  "python": "3.11.8",
+  "scipy": "1.17.1",
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "sklearn": "1.9.1",
+  "smoke": false,
+  "torch": "2.2.1+cu121"
+}

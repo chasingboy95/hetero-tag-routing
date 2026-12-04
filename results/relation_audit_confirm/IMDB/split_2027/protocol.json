@@ -1,0 +1,188 @@
+{
+  "device": "cuda",
+  "draws": 20000,
+  "epochs": 150,
+  "graph": {
+    "classes": 5,
+    "dataset": "IMDB",
+    "edge_counts": [
+      4932,
+      4932,
+      14779,
+      14779,
+      23610,
+      23610
+    ],
+    "edge_types": [
+      [
+        "movie",
+        "to",
+        "director"
+      ],
+      [
+        "director",
+        "to",
+        "movie"
+      ],
+      [
+        "movie",
+        ">actorh",
+        "actor"
+      ],
+      [
+        "actor",
+        "to",
+        "movie"
+      ],
+      [
+        "movie",
+        "to",
+        "keyword"
+      ],
+      [
+        "keyword",
+        "to",
+        "movie"
+      ]
+    ],
+    "feature_dims": {
+      "actor": 3341,
+      "director": 3341,
+      "keyword": 1,
+      "movie": 3489
+    },
+    "featureless": [
+      "keyword"
+    ],
+    "groups": [
+      [
+        [
+          "movie",
+          "to",
+          "director"
+        ],
+        [
+          "director",
+          "to",
+          "movie"
+        ]
+      ],
+      [
+        [
+          "movie",
+          ">actorh",
+          "actor"
+        ],
+        [
+          "actor",
+          "to",
+          "movie"
+        ]
+      ],
+      [
+        [
+          "movie",
+          "to",
+          "keyword"
+        ],
+        [
+          "keyword",
+          "to",
+          "movie"
+        ]
+      ]
+    ],
+    "multilabel": true,
+    "nodes": {
+      "actor": 6124,
+      "director": 2393,
+      "keyword": 7971,
+      "movie": 4932
+    },
+    "split_class_support": [
+      [
+        248.0,
+        308.0,
+        386.0,
+        228.0,
+        530.0
+      ],
+      [
+        62.0,
+        61.0,
+        71.0,
+        47.0,
+        123.0
+      ],
+      [
+        47.0,
+        62.0,
+        84.0,
+        52.0,
+        117.0
+      ]
+    ],
+    "split_seed": 2027,
+    "split_sizes": [
+      959,
+      206,
+      206
+    ],
+    "target": "movie",
+    "trusted": 1371
+  },
+  "grid": [
+    [
+      64,
+      0.005,
+      0.3
+    ],
+    [
+      64,
+      0.005,
+      0.5
+    ],
+    [
+      64,
+      0.01,
+      0.3
+    ],
+    [
+      64,
+      0.01,
+      0.5
+    ],
+    [
+      128,
+      0.005,
+      0.3
+    ],
+    [
+      128,
+      0.005,
+      0.5
+    ],
+    [
+      128,
+      0.01,
+      0.3
+    ],
+    [
+      128,
+      0.01,
+      0.5
+    ]
+  ],
+  "numpy": "1.26.4",
+  "patience": 25,
+  "python": "3.11.8",
+  "scipy": "1.17.1",
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "sklearn": "1.9.1",
+  "smoke": false,
+  "torch": "2.2.1+cu121"
+}

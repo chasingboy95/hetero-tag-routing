@@ -1,0 +1,2 @@
+hidden,lr,dropout,val_macro,epoch
+32,0.005,0.3,0.4012739080932121,1
