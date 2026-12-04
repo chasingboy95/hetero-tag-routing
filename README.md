@@ -48,3 +48,13 @@ python scripts/query_pairs.py --method local --limit 10
 This uses unfiltered shared vs authorized-only indexes, with a same-reference repeat, not actual ACL-filtered native retrieval. Inspect raw stdout before interpreting exact marker counts. Second configuration/framework and actual ACL query enforcement remain required before making a research claim. No model or purifier implemented.
 
 Cold index cost is recorded in index_wall_seconds.csv; provider token counts are not collected automatically. Do not commit secrets or provider logs.
+
+## Recovery for pilot01 (failure at create_final_text_units)
+Pin pandas 2.3.3 and numpy 1.26.4; remove incompatible leftover GraphRAG 3.x packages if using a mixed environment. Run pip check. Preserve original partial outputs.
+```bash
+python -m pip install -r requirements-pilot.txt
+python scripts/pilot.py --phase recover --run-id pilot01
+python scripts/pilot.py --phase index --run-id pilot01
+python scripts/pilot.py --phase audit --run-id pilot01
+```
+Recovery uses the official 2.7.0 workflow selection, validates prerequisite tables and backs up partial outputs. Only the final three workflows are executed for All. Recovered All runtime is not a cold-build measurement; wall_seconds remains null. Staff uses a complete cold run. No cost ratio should be inferred from those two timings. The recovery script is source-reviewed, not tested against live pilot outputs.

@@ -113,11 +113,13 @@ def prepare(root, corpus, v, env):
 def main():
     p=argparse.ArgumentParser()
     p.add_argument("--run-id",default="pilot01")
-    p.add_argument("--phase",choices=["check","prepare","index","audit","query","run"],default="run")
+    p.add_argument("--phase",choices=["check","prepare","index","audit","query","run","recover"],default="run")
     p.add_argument("--limit",type=int,default=10)
     a=p.parse_args()
     if not a.run_id.isalnum() or not 1<=a.limit<=10:
         p.error("run-id must be alphanumeric and limit 1..10")
+    if md.version("pandas") != "2.3.3" or md.version("numpy") != "1.26.4":
+        raise SystemExit("Install pinned dependencies from requirements-pilot.txt")
     if md.version("graphrag")!=VERSION:
         raise SystemExit(f"Install graphrag=={VERSION} using requirements-pilot.txt")
     root=REPO/"workspaces"/a.run_id
@@ -145,6 +147,10 @@ def main():
     manifest=json.loads((out/"manifest.json").read_text())
     if manifest["models"]!=public(v):
         raise SystemExit("Model settings changed since preparation; use new run-id")
+    if a.phase=="recover":
+        from recover_pilot import recover_all
+        recover_all(root,out,env,cli)
+        return
     if a.phase in ("index","run"):
         for role in ROLES:
             w=root/role
@@ -160,14 +166,14 @@ def main():
             required=["documents","text_units","entities","relationships","communities","community_reports"]
             if any(not (w/"output"/(k+".parquet")).is_file() for k in required):
                 raise RuntimeError("Missing expected parquet outputs")
-            info={"role":role,"documents":len(list((w/"input").glob("*.txt"))),
+            info={"role":role,"cost_status":"complete_cold_run","documents":len(list((w/"input").glob("*.txt"))),
                   "wall_seconds":time.perf_counter()-start,
                   "output_bytes":sum(f.stat().st_size for f in files if f.is_file())}
             done.write_text(json.dumps(info,indent=2))
             print(info,flush=True)
         rows=[json.loads((out/f"{r}_complete.json").read_text()) for r in ROLES]
         with (out/"index_cost.csv").open("w",newline="") as f:
-            writer=csv.DictWriter(f,fieldnames=list(rows[0]));writer.writeheader();writer.writerows(rows)
+            writer=csv.DictWriter(f,fieldnames=list(dict.fromkeys(k for row in rows for k in row)));writer.writeheader();writer.writerows(rows)
     if a.phase in ("audit","run"):
         subprocess.run([sys.executable,str(REPO/"scripts/audit_exports.py"),"--root",str(root),
                         "--corpus",str(out/"corpus.json"),"--out",str(out)],check=True,env=env)

@@ -12,3 +12,5 @@ Continue only if >=10% queries affected in two configs/frameworks; strict ACL lo
 Official docs: https://microsoft.github.io/graphrag/index/outputs/ ; https://microsoft.github.io/graphrag/cli/ ; https://microsoft.github.io/graphrag/get_started/
 
 Pilot amendment before real indexing: first 10 projects (30 documents, 10 staff queries), all/staff only; GraphRAG v2.7.0 standard extraction, zero extra gleaning, 2 concurrent requests, cold independent indexes. No new method. Query phase opt-in; same stopping gates apply, pilot alone cannot establish generality. API costs not capped by the script; set provider budget separately. Exact marker measurements may underestimate semantic leakage. Actual provider usage must be recorded separately.
+
+Recovery amendment: pandas 2.3.3 and numpy 1.26.4 pinned. Recovered All artifacts may be used for exploratory audit if prerequisite checks pass; recovered runtime must not be compared with a complete cold Staff build. Record environment change; cold cost comparison requires a later consistent rerun if justified.
