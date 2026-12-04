@@ -16,7 +16,7 @@ python scripts/plot_analysis.py
 
 The plot script defaults to the retained `results/analysis/` JSONs. New analysis output can be passed to `load_all_json` in Python or copied into a separate plotting directory; avoid overwriting historical results. Main and baseline scripts print to stdout; redirect to a fresh log as needed.
 
-## Active factorial (unchanged command and resume config)
+## Factorial experiment (unchanged command and resume config)
 
 ```bash
 for dataset in Roman-Empire Amazon-Ratings Children; do
@@ -25,3 +25,19 @@ done
 ```
 
 Legacy mappings: run_ours_10split -> experiments.run_main; run_pilot -> experiments.run_baselines; run_ablation -> experiments.run_ablation l2; run_ablation_l4 -> experiments.run_ablation l4; run_motivation -> experiments.run_motivation; run_analysis -> experiments.run_analysis; plot_analysis -> scripts/plot_analysis.py. Archived exploratory scripts remain runnable on the archive branch.
+
+## Restore completed factorial results for resume
+
+The three completed pilot directories were moved to `results/factorial/<dataset>/` without changing any file contents. Each archived config still records the original `logs/hybrid_v2_<dataset>` output path. Restore the exact original path before running the original --resume command; using the archive directory directly will fail the strict config check. Do not overwrite existing local runs.
+
+```bash
+mkdir -p logs
+for dataset in Roman-Empire Amazon-Ratings Children; do
+    dest="logs/hybrid_v2_${dataset}"
+    if [ ! -e "$dest" ]; then
+        cp -a "results/factorial/${dataset}" "$dest"
+    fi
+done
+```
+
+For new runs with changed split counts or hyperparameters, use a fresh output directory. Keep working logs separate from the archived pilot results.
