@@ -1,0 +1,22 @@
+{
+  "dataset": "DBLP",
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "epochs": 30,
+  "masked": 1,
+  "folds": 5,
+  "epsilon": 0.05,
+  "limitations": [
+    "fixed epochs without early stopping",
+    "full-train transfer only, no OOF ensemble",
+    "transductive graph",
+    "single fixed outer split",
+    "no paired bootstrap yet",
+    "full features include model-dependent alignment",
+    "no separate single-view disagreement features",
+    "no MLP probe yet"
+  ]
+}

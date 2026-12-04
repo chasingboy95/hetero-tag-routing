@@ -1,0 +1,69 @@
+[
+  {
+    "masked": 0,
+    "error_sizes": [
+      12,
+      11,
+      10
+    ],
+    "rescue_sizes": [
+      5,
+      8,
+      8
+    ],
+    "stable_errors": 7,
+    "stable_any_rescue": 0,
+    "stable_same_relation": 0,
+    "stable_rescue_without_common_relation": 0,
+    "rescue_support_hist": [
+      125,
+      3,
+      9,
+      0
+    ],
+    "error_support_hist": [
+      123,
+      2,
+      5,
+      7
+    ],
+    "stable_error_rescue_fraction": 0.0
+  },
+  {
+    "masked": 1,
+    "error_sizes": [
+      13,
+      10,
+      11
+    ],
+    "rescue_sizes": [
+      5,
+      5,
+      5
+    ],
+    "stable_errors": 9,
+    "stable_any_rescue": 1,
+    "stable_same_relation": 1,
+    "stable_rescue_without_common_relation": 0,
+    "rescue_support_hist": [
+      128,
+      4,
+      4,
+      1
+    ],
+    "error_support_hist": [
+      123,
+      3,
+      2,
+      9
+    ],
+    "stable_error_rescue_fraction": 0.1111111111111111
+  },
+  {
+    "masked": "both",
+    "stable_errors": 7,
+    "stable_any_rescue": 0,
+    "stable_same_relation": 0,
+    "stable_rescue_without_common_relation": 0
+  }
+]

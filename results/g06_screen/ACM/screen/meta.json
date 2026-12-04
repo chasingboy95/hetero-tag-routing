@@ -1,0 +1,155 @@
+{
+  "dataset": "ACM",
+  "target": "paper",
+  "nodes": {
+    "paper": 3025,
+    "author": 5959,
+    "subject": 56,
+    "term": 1902
+  },
+  "feature_dims": {
+    "paper": 1902,
+    "author": 1902,
+    "subject": 1902,
+    "term": 1
+  },
+  "featureless": [
+    "term"
+  ],
+  "groups": [
+    [
+      [
+        "paper",
+        "cite",
+        "paper"
+      ],
+      [
+        "paper",
+        "ref",
+        "paper"
+      ]
+    ],
+    [
+      [
+        "paper",
+        "to",
+        "author"
+      ],
+      [
+        "author",
+        "to",
+        "paper"
+      ]
+    ],
+    [
+      [
+        "paper",
+        "to",
+        "subject"
+      ],
+      [
+        "subject",
+        "to",
+        "paper"
+      ]
+    ],
+    [
+      [
+        "paper",
+        "to",
+        "term"
+      ],
+      [
+        "term",
+        "to",
+        "paper"
+      ]
+    ]
+  ],
+  "edge_counts": [
+    5343,
+    5343,
+    9949,
+    9949,
+    3025,
+    3025,
+    255619,
+    255619
+  ],
+  "edge_types": [
+    [
+      "paper",
+      "cite",
+      "paper"
+    ],
+    [
+      "paper",
+      "ref",
+      "paper"
+    ],
+    [
+      "paper",
+      "to",
+      "author"
+    ],
+    [
+      "author",
+      "to",
+      "paper"
+    ],
+    [
+      "paper",
+      "to",
+      "subject"
+    ],
+    [
+      "subject",
+      "to",
+      "paper"
+    ],
+    [
+      "paper",
+      "to",
+      "term"
+    ],
+    [
+      "term",
+      "to",
+      "paper"
+    ]
+  ],
+  "split_sizes": [
+    634,
+    136,
+    137
+  ],
+  "trusted": 907,
+  "multilabel": false,
+  "classes": 3,
+  "split_class_support": [
+    [
+      196,
+      205,
+      233
+    ],
+    [
+      42,
+      44,
+      50
+    ],
+    [
+      42,
+      44,
+      51
+    ]
+  ],
+  "device": "cuda",
+  "torch": "2.2.1+cu121",
+  "split_seed": 2026,
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "smoke": false
+}

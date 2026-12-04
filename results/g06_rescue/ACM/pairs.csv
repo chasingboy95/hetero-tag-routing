@@ -1,0 +1,13 @@
+masked,kind,seed_a,seed_b,intersection,union,jaccard
+0,full_error,42,43,9,14,0.6428571428571429
+0,any_loro_rescue,42,43,2,11,0.18181818181818182
+0,full_error,42,44,8,14,0.5714285714285714
+0,any_loro_rescue,42,44,1,12,0.08333333333333333
+0,full_error,43,44,9,12,0.75
+0,any_loro_rescue,43,44,6,10,0.6
+1,full_error,42,43,9,14,0.6428571428571429
+1,any_loro_rescue,42,43,1,9,0.1111111111111111
+1,full_error,42,44,11,13,0.8461538461538461
+1,any_loro_rescue,42,44,2,8,0.25
+1,full_error,43,44,9,12,0.75
+1,any_loro_rescue,43,44,4,6,0.6666666666666666

@@ -1,0 +1,67 @@
+{
+  "input": "results/g06_screen/IMDB/screen",
+  "dataset": "IMDB",
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "n": 206,
+  "groups": [
+    [
+      [
+        "movie",
+        "to",
+        "director"
+      ],
+      [
+        "director",
+        "to",
+        "movie"
+      ]
+    ],
+    [
+      [
+        "movie",
+        ">actorh",
+        "actor"
+      ],
+      [
+        "actor",
+        "to",
+        "movie"
+      ]
+    ],
+    [
+      [
+        "movie",
+        "to",
+        "keyword"
+      ],
+      [
+        "keyword",
+        "to",
+        "movie"
+      ]
+    ]
+  ],
+  "eps": [
+    0.01,
+    0.05,
+    0.1
+  ],
+  "permutations": 4999,
+  "bootstrap": 2000,
+  "rng": 20261204,
+  "multilabel": true,
+  "hard_metric": "exact_match",
+  "limitations": [
+    "fixed split",
+    "test-only exploratory diagnostics",
+    "class-stratified null not difficulty-adjusted",
+    "node bootstrap assumes exchangeability",
+    "LORO is model-dependent",
+    "no learned attention or mask audited",
+    "random policy single draw"
+  ]
+}

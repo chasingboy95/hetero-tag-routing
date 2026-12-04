@@ -1,0 +1,79 @@
+{
+  "input": "results/g06_screen/ACM/screen",
+  "dataset": "ACM",
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "n": 137,
+  "groups": [
+    [
+      [
+        "paper",
+        "cite",
+        "paper"
+      ],
+      [
+        "paper",
+        "ref",
+        "paper"
+      ]
+    ],
+    [
+      [
+        "paper",
+        "to",
+        "author"
+      ],
+      [
+        "author",
+        "to",
+        "paper"
+      ]
+    ],
+    [
+      [
+        "paper",
+        "to",
+        "subject"
+      ],
+      [
+        "subject",
+        "to",
+        "paper"
+      ]
+    ],
+    [
+      [
+        "paper",
+        "to",
+        "term"
+      ],
+      [
+        "term",
+        "to",
+        "paper"
+      ]
+    ]
+  ],
+  "eps": [
+    0.01,
+    0.05,
+    0.1
+  ],
+  "permutations": 4999,
+  "bootstrap": 2000,
+  "rng": 20261204,
+  "multilabel": false,
+  "hard_metric": "accuracy",
+  "limitations": [
+    "fixed split",
+    "test-only exploratory diagnostics",
+    "class-stratified null not difficulty-adjusted",
+    "node bootstrap assumes exchangeability",
+    "LORO is model-dependent",
+    "no learned attention or mask audited",
+    "random policy single draw"
+  ]
+}

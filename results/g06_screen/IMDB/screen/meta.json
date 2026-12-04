@@ -1,0 +1,137 @@
+{
+  "dataset": "IMDB",
+  "target": "movie",
+  "nodes": {
+    "movie": 4932,
+    "director": 2393,
+    "actor": 6124,
+    "keyword": 7971
+  },
+  "feature_dims": {
+    "movie": 3489,
+    "director": 3341,
+    "actor": 3341,
+    "keyword": 1
+  },
+  "featureless": [
+    "keyword"
+  ],
+  "groups": [
+    [
+      [
+        "movie",
+        "to",
+        "director"
+      ],
+      [
+        "director",
+        "to",
+        "movie"
+      ]
+    ],
+    [
+      [
+        "movie",
+        ">actorh",
+        "actor"
+      ],
+      [
+        "actor",
+        "to",
+        "movie"
+      ]
+    ],
+    [
+      [
+        "movie",
+        "to",
+        "keyword"
+      ],
+      [
+        "keyword",
+        "to",
+        "movie"
+      ]
+    ]
+  ],
+  "edge_counts": [
+    4932,
+    4932,
+    14779,
+    14779,
+    23610,
+    23610
+  ],
+  "edge_types": [
+    [
+      "movie",
+      "to",
+      "director"
+    ],
+    [
+      "director",
+      "to",
+      "movie"
+    ],
+    [
+      "movie",
+      ">actorh",
+      "actor"
+    ],
+    [
+      "actor",
+      "to",
+      "movie"
+    ],
+    [
+      "movie",
+      "to",
+      "keyword"
+    ],
+    [
+      "keyword",
+      "to",
+      "movie"
+    ]
+  ],
+  "split_sizes": [
+    959,
+    206,
+    206
+  ],
+  "trusted": 1371,
+  "multilabel": true,
+  "classes": 5,
+  "split_class_support": [
+    [
+      243.0,
+      295.0,
+      384.0,
+      233.0,
+      534.0
+    ],
+    [
+      59.0,
+      67.0,
+      82.0,
+      45.0,
+      119.0
+    ],
+    [
+      55.0,
+      69.0,
+      75.0,
+      49.0,
+      117.0
+    ]
+  ],
+  "device": "cuda",
+  "torch": "2.2.1+cu121",
+  "split_seed": 2026,
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "smoke": false
+}
