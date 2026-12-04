@@ -448,3 +448,47 @@ class Polynormer(nn.Module):
             F.relu(h_global), p=self.dropout, training=self.training
         )
         return self.cls(h)
+
+
+class ResidualSemanticLayer(nn.Module):
+    """Three-way structural softmax plus an independent semantic residual.
+
+    Reuses all structural and semantic projections of the original layer.
+    The fourth logged coefficient is a sigmoid gate, not a softmax weight.
+    """
+    def __init__(self, base, hidden_dim, mode, gate_bias):
+        super().__init__()
+        for name in ('lin_id', 'norm_id', 'lin_lp', 'norm_lp',
+                     'lin_hp', 'norm_hp', 'lin_sem', 'norm_sem', 'out_norm'):
+            setattr(self, name, getattr(base, name))
+        self.dropout = base.dropout
+        self.router = nn.Linear(3 * hidden_dim, 3)
+        self.mode = mode
+        if mode == 'v2_node':
+            self.sem_gate = nn.Linear(2 * hidden_dim, 1)
+            nn.init.zeros_(self.sem_gate.weight)
+            nn.init.constant_(self.sem_gate.bias, gate_bias)
+        elif mode == 'v2_global':
+            self.sem_logit = nn.Parameter(torch.tensor(float(gate_bias)))
+        else:
+            raise ValueError(mode)
+
+    def forward(self, h, adj_orig=None, adj_sem=None):
+        if adj_orig is None or adj_sem is None:
+            raise ValueError('V2 needs both adjacency matrices')
+        agg = torch.sparse.mm(adj_orig, h)
+        views = [
+            F.relu(self.norm_id(self.lin_id(h))),
+            F.relu(self.norm_lp(self.lin_lp(agg))),
+            F.relu(self.norm_hp(self.lin_hp(h - agg))),
+        ]
+        weights = F.softmax(self.router(torch.cat(views, dim=-1)), dim=-1)
+        structural = (weights.unsqueeze(-1) * torch.stack(views, dim=1)).sum(1)
+        semantic = F.relu(self.norm_sem(self.lin_sem(torch.sparse.mm(adj_sem, h))))
+        if self.mode == 'v2_node':
+            gate = torch.sigmoid(self.sem_gate(torch.cat([structural, semantic], dim=-1)))
+        else:
+            gate = torch.sigmoid(self.sem_logit).expand(h.size(0), 1)
+        fused = structural + gate * semantic
+        out = self.out_norm(h + F.dropout(fused, p=self.dropout, training=self.training))
+        return out, torch.cat([weights, gate], dim=-1)
