@@ -9,8 +9,6 @@ venv/
 
 # Caches, logs, and temporary files
 cache/
-logs/
-results/
 tmp/
 *.pth
 *.npz
