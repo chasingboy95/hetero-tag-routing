@@ -22,7 +22,9 @@ def main():
     models={}; ids=y=cov=None
     for mode,masked in [("coupled",0),("coupled",1),("independent",0),("independent",1),("mlp",0)]:
         for s in seeds:
-            with np.load(root/f"{mode}_{masked}_{s}.npz",allow_pickle=False) as f:
+            file=root/f"{mode}_{masked}_{s}.npz"
+            if mode=="independent" and not file.exists(): continue
+            with np.load(file,allow_pickle=False) as f:
                 order=np.argsort(f["test_ids"]); ii=f["test_ids"][order]
                 yy=f["y"][order]; cc=f["coverage"][:,order].astype(bool)
                 if ids is None: ids,y,cov=ii,yy,cc
@@ -30,12 +32,22 @@ def main():
                 masks=[tuple(ast.literal_eval(str(m))) for m in f["masks"]]
                 z=f["logits"][:,order].astype(float)
                 if len(set(masks))!=len(masks) or z.shape[:2]!=(len(masks),len(y)) or not np.isfinite(z).all(): raise ValueError("Invalid logits/masks")
-                if y.ndim!=1: raise ValueError("Protocol currently supports single-label datasets only")
                 if mode!="mlp" and set(masks)!=set(itertools.chain.from_iterable(itertools.combinations(full,k) for k in range(len(full)+1))) and len(full)<=3: raise ValueError("Missing masks")
-                lp=log_softmax(z,axis=-1); pr=np.exp(lp); pred=z.argmax(-1)
-                loss=-lp[:,np.arange(len(y)),y]; correct=pred==y
-                entropy=-(pr*lp).sum(-1); sortedp=np.sort(pr,axis=-1)
-                models[mode,masked,s]=dict(masks=masks,z=z,loss=loss,correct=correct,pred=pred,confidence=pr.max(-1),entropy=entropy,margin=sortedp[:,:,-1]-sortedp[:,:,-2])
+                if y.ndim==1:
+                    lp=log_softmax(z,axis=-1); pr=np.exp(lp); pred=z.argmax(-1)
+                    loss=-lp[:,np.arange(len(y)),y]; correct=pred==y
+                    entropy=-(pr*lp).sum(-1); sortedp=np.sort(pr,axis=-1)
+                    confidence=pr.max(-1); margin=sortedp[:,:,-1]-sortedp[:,:,-2]
+                elif y.ndim==2:
+                    if not np.isin(y,[0,1]).all(): raise ValueError("Invalid multilabel targets")
+                    pr=expit(z); pred=(z>=0).astype(int)
+                    loss=(np.logaddexp(0,z)-z*y[None]).mean(-1)
+                    correct=(pred==y).all(-1)
+                    entropy=(np.logaddexp(0,z)-pr*z).mean(-1)
+                    confidence=np.maximum(pr,1-pr).mean(-1)
+                    margin=np.abs(2*pr-1).mean(-1)
+                else: raise ValueError("Unsupported label shape")
+                models[mode,masked,s]=dict(masks=masks,z=z,loss=loss,correct=correct,pred=pred,confidence=confidence,entropy=entropy,margin=margin)
     out.mkdir(parents=True,exist_ok=False)
     rows={}; tests=[]
     def add(name,**kw): rows.setdefault(name,[]).append(kw)
@@ -50,7 +62,8 @@ def main():
     def stability(tag,sets,eligible,values=None,**kw):
         eligible=np.asarray(eligible,bool); B=np.stack(sets)[:,eligible]; n=B.shape[1]
         if not n: return
-        counts=B.sum(0); groups=[np.flatnonzero(y[eligible]==c) for c in np.unique(y[eligible])]
+        counts=B.sum(0); strata=y if y.ndim==1 else np.unique(y,axis=0,return_inverse=True)[1]
+        groups=[np.flatnonzero(strata[eligible]==c) for c in np.unique(strata[eligible])]
         # One reference run fixed; independently shuffle other runs within class.
         observed=int((counts==len(B)).sum()); null=[]
         for _ in range(a.permutations):
@@ -70,7 +83,7 @@ def main():
         rows.setdefault("stability",[]).append(row); tests.append(row)
         for i,v in enumerate(ids[eligible]): add("node_support",tag=tag,**kw,node=int(v),support=int(counts[i]),runs=len(B))
     allnodes=np.ones(len(y),bool)
-    for direction in ["I_correct_C_wrong","C_correct_I_wrong"]:
+    for direction in (["I_correct_C_wrong","C_correct_I_wrong"] if all(("independent",0,s) in models for s in seeds) else []):
         sets=[]
         for s in seeds:
             C=models["coupled",0,s]; I=models["independent",0,s]
@@ -134,8 +147,8 @@ def main():
                 if n: c[rng.choice(len(y),n,replace=False)]=rng.choice(candidates[1:],size=n)
                 choices["random_matched_"+name]=c
             for name,k in choices.items():
-                pred=d["pred"][k,np.arange(len(y))]; correct=pred==y; old=d["correct"][f]
-                add("policy",masked=masked,seed=s,policy=name,macro=float(f1_score(y,pred,average="macro",zero_division=0)),accuracy=float(correct.mean()),switches=int((k!=f).sum()),rescue=int((correct&~old).sum()),damage=int((~correct&old).sum()))
+                pred=d["pred"][k,np.arange(len(y))]; correct=(pred==y) if y.ndim==1 else (pred==y).all(-1); old=d["correct"][f]
+                add("policy",masked=masked,seed=s,policy=name,macro=float(f1_score(y,pred,average="macro",zero_division=0)),accuracy=float(correct.mean()),micro=float(f1_score(y,pred,average="micro",zero_division=0)),switches=int((k!=f).sum()),rescue=int((correct&~old).sum()),damage=int((~correct&old).sum()))
     # BH across all reported overlap tests; exploratory, not independent replicates.
     ordered=sorted(tests,key=lambda r:r["p"]); q=1.
     for j in range(len(ordered)-1,-1,-1):
@@ -143,6 +156,6 @@ def main():
     for name,rr in rows.items():
         with (out/(name+".csv")).open("w",newline="") as f:
             w=csv.DictWriter(f,fieldnames=list(dict.fromkeys(k for r in rr for k in r))); w.writeheader(); w.writerows(rr)
-    (out/"protocol.json").write_text(json.dumps(dict(input=str(root),dataset=meta["dataset"],seeds=seeds,n=len(y),groups=meta["groups"],eps=EPS,permutations=a.permutations,bootstrap=a.bootstrap,rng=20261204,limitations=["fixed split","test-only exploratory diagnostics","class-stratified null not difficulty-adjusted","node bootstrap assumes exchangeability","LORO is model-dependent","no learned attention or mask audited","random policy single draw"]),indent=2))
+    (out/"protocol.json").write_text(json.dumps(dict(input=str(root),dataset=meta["dataset"],seeds=seeds,n=len(y),groups=meta["groups"],eps=EPS,permutations=a.permutations,bootstrap=a.bootstrap,rng=20261204,multilabel=bool(y.ndim==2),hard_metric="exact_match" if y.ndim==2 else "accuracy",limitations=["fixed split","test-only exploratory diagnostics","class-stratified null not difficulty-adjusted","node bootstrap assumes exchangeability","LORO is model-dependent","no learned attention or mask audited","random policy single draw"]),indent=2))
     print("Finished",out, "tables:",", ".join(rows))
 if __name__=="__main__": main()
