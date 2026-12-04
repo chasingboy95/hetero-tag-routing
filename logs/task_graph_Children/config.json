@@ -1,0 +1,28 @@
+{
+  "datasets": [
+    "Children"
+  ],
+  "num_splits": 3,
+  "epochs": 300,
+  "projection_epochs": 100,
+  "projection_dim": 128,
+  "hidden_dim": 128,
+  "lr": 0.01,
+  "seed": 42,
+  "knn_k": 10,
+  "min_sim": 0.75,
+  "keep_ratio": 0.5,
+  "hybrid_mix": 0.5,
+  "chunk_size": 2048,
+  "data_dir": "data",
+  "emb_dir": "data/embeddings",
+  "device": "cuda",
+  "out_dir": "logs/task_graph_Children",
+  "version": 1,
+  "num_layers": 4,
+  "dropout": 0.5,
+  "weight_decay": 0.0005,
+  "graph_budget": "exact original directed non-self edge count; balanced identical row degrees for adaptive/task/hybrid",
+  "projection": "train-only CE, validation checkpoint, raw X propagation",
+  "hybrid": "fixed weighted sum of text and projected cosine"
+}
