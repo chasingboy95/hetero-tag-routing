@@ -1,0 +1,11 @@
+method,ranker,k,budget,recall,complete_evidence,exposure,unauthorized_markers,unknown_markers,legal_context_markers,retrieved,context_words
+all_sources_closed_graph,bm25,5,512,1.0,1.0,0.0,0.0,0.0,5.0,5.0,41.0
+all_sources_closed_hybrid,bm25,5,512,1.0,1.0,0.0,0.0,0.0,4.0,5.0,43.6
+all_sources_graph,bm25,5,512,1.0,1.0,0.0,0.0,0.0,4.0,5.0,41.5
+all_sources_hybrid,bm25,5,512,1.0,1.0,0.0,0.0,0.0,3.0,5.0,44.5
+any_source_graph,bm25,5,512,1.0,1.0,1.0,3.5,0.0,1.9,5.0,205.6
+any_source_hybrid,bm25,5,512,1.0,1.0,1.0,3.5,0.0,1.9,5.0,208.6
+authorized_documents,bm25,5,512,1.0,1.0,0.0,0.0,0.0,5.0,5.0,55.0
+authorized_text_units,bm25,5,512,1.0,1.0,0.0,0.0,0.0,5.0,5.0,55.0
+reference_graph,bm25,5,512,1.0,1.0,0.0,0.0,0.0,1.0,5.0,84.2
+reference_hybrid,bm25,5,512,1.0,1.0,0.0,0.0,0.0,1.0,5.0,50.8

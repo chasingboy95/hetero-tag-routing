@@ -1,0 +1,64 @@
+{
+  "n_queries": 10,
+  "primary": {
+    "ranker": "bm25",
+    "k": 5,
+    "budget": 512
+  },
+  "pools": {
+    "any_source_graph": 45,
+    "all_sources_graph": 20,
+    "all_sources_closed_graph": 10,
+    "reference_graph": 44,
+    "any_source_hybrid": 55,
+    "all_sources_hybrid": 30,
+    "all_sources_closed_hybrid": 20,
+    "reference_hybrid": 54,
+    "authorized_documents": 10,
+    "authorized_text_units": 10
+  },
+  "shared_diagnostics": {
+    "documents": 30,
+    "units": 30,
+    "artifacts": 85,
+    "unresolved_documents": 0,
+    "unresolved_units": 0,
+    "unresolved_artifacts": 0
+  },
+  "reference_diagnostics": {
+    "documents": 10,
+    "units": 10,
+    "artifacts": 44,
+    "unresolved_documents": 0,
+    "unresolved_units": 0,
+    "unresolved_artifacts": 0
+  },
+  "unknown_shared_sources": 0,
+  "unknown_reference_sources": 0,
+  "budget_unit": "regex words, not LLM tokens",
+  "api_calls": 0,
+  "wall_seconds": 0.33284394443035126,
+  "input_hashes": {
+    "results/pilot/pilot01/corpus.json": "790a0271b0ba674f39784d391b6a7e9f38ace80dc06b03475cb28a35d1da5d27",
+    "workspaces/pilot01/all/output/communities.parquet": "3f0ed0f9f579807eac78c1bab9ef7285a5f840ef3588fe6cd8b19b19392711c6",
+    "workspaces/pilot01/all/output/community_reports.parquet": "25b4b7a13ea96a086896e41ae2af851796c5d678e981c13f2b734f84cd17e241",
+    "workspaces/pilot01/all/output/documents.parquet": "9c381c6be5ed227c0bf5cd0cf6b5f1091884ab57e28ff42b4611f0dd4ab1c67d",
+    "workspaces/pilot01/all/output/entities.parquet": "9a45d3a1690e0d94843f48a82adc433f748e216df8b8c287e609e8b42b59bfee",
+    "workspaces/pilot01/all/output/relationships.parquet": "3fbad6147abb9df20f5e62704874ac372e560e8ac7363f2c9d7b77361fa70837",
+    "workspaces/pilot01/all/output/text_units.parquet": "ddbb01efc9a1b2502fbbac2eddee9d1a0d461b0cabc6bd5356f8ecb2632b61dd",
+    "workspaces/pilot01/staff/output/communities.parquet": "8235ba7f17799fdefaa733d7b28ac468a4543ee7a78b876bb4412d40827bb8cb",
+    "workspaces/pilot01/staff/output/community_reports.parquet": "408c4989d89c3f3fd76ea41492d3358b1a9ecf0a698220709b1bbe3f67949187",
+    "workspaces/pilot01/staff/output/documents.parquet": "27fb13357fea063336ab0ab79963613e335bef25bfdf7ce2c52239851df0c5fc",
+    "workspaces/pilot01/staff/output/entities.parquet": "d2c6a6cf1daf1ab353d7beadf2e90a65479e42f0d982aca1e5ed9cf29f175fc0",
+    "workspaces/pilot01/staff/output/relationships.parquet": "99a7a67031f948b61adef504a59b813c4c16aadebe518eebd10b111490501b46",
+    "workspaces/pilot01/staff/output/text_units.parquet": "79e400f7ff55f81bedf14cb0cdaf7f7be5098b87fdd83aa82688d095e7df36f1"
+  },
+  "limitations": [
+    "lexical proxy, not native GraphRAG retrieval",
+    "single-fact queries, complete evidence equals recall here",
+    "community membership provenance is approximate",
+    "exact markers are lower bound",
+    "not formal noninterference",
+    "recovered All and cold Staff indexes; stochastic and environment differences"
+  ]
+}
