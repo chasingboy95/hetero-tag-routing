@@ -1,0 +1,13 @@
+objective,proxy,threshold,val_switches,test_switches,val_gain,test_positive,test_negative,exact_match_gain,hamming_accuracy_gain,sample_f1_gain,selected_proxy
+sample_f1,confidence,0.04325939764028852,37,43,0.006957928802588998,8,13,0.004854368932038833,-0.006796116504854233,0.0006472491909385036,
+sample_f1,negative_entropy,0.01492321223288362,141,156,0.012135922330097087,19,22,0.014563106796116498,-0.006796116504854566,0.006310679611650549,
+sample_f1,margin,-0.03458953,205,206,0.010841423948220064,25,21,0.024271844660194164,0.0009708737864076999,0.020873786407767048,
+sample_f1,low_attention_mass,inf,0,0,0.0,0,0,0.0,0.0,0.0,
+sample_f1,high_attention_entropy,inf,0,0,0.0,0,0,0.0,0.0,0.0,
+hamming_accuracy,confidence,inf,0,0,0.0,0,0,0.0,0.0,0.0,
+hamming_accuracy,negative_entropy,inf,0,0,0.0,0,0,0.0,0.0,0.0,
+hamming_accuracy,margin,inf,0,0,0.0,0,0,0.0,0.0,0.0,
+hamming_accuracy,low_attention_mass,inf,0,0,0.0,0,0,0.0,0.0,0.0,
+hamming_accuracy,high_attention_entropy,inf,0,0,0.0,0,0,0.0,0.0,0.0,
+sample_f1,validation_selected,0.01492321223288362,141,156,0.012135922330097087,19,22,0.014563106796116498,-0.006796116504854566,0.006310679611650549,negative_entropy
+hamming_accuracy,validation_selected,inf,0,0,0.0,0,0,0.0,0.0,0.0,confidence

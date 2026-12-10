@@ -1,0 +1,12 @@
+{
+  "logits_allclose": false,
+  "max_absolute_logit_error": 25.756938934326172,
+  "mean_absolute_logit_error": 3.3786208629608154,
+  "changed_binary_predictions": 246,
+  "original_best_epoch": 52,
+  "replay_best_epoch": 79,
+  "original_val_macro": 0.6002243017017246,
+  "replay_val_macro": 0.6041137694649674,
+  "atol": 1e-05,
+  "rtol": 0.0001
+}
