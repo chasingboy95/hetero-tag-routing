@@ -1,0 +1,22 @@
+{
+  "graph_seeds": [
+    42001,
+    42002,
+    42003,
+    42004,
+    42005
+  ],
+  "train_seeds": [
+    42,
+    43,
+    44
+  ],
+  "mu": 1.15,
+  "draws": 20000,
+  "margin_bins": 4,
+  "backbone": "typed_attention",
+  "masked": true,
+  "conflict": "uniform",
+  "torch": "2.15.0+cpu",
+  "numpy": "2.1.3"
+}
