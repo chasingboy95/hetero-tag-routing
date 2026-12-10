@@ -38,3 +38,13 @@ Mean excess over the matched control in percentage points:
 | 2029 | Mask | 2.92 | 1.92 |
 
 For mask-trained sample F1, the mean LORO oracle gain is 10.42 pp and the matched control gain is 8.31 pp, leaving 2.11 pp of excess. The original validation-locked policy gains and the replay reproducibility checks are available in the same source directories. The fitted models used for this audit are the replays. The three splits share the original trusted label pool, so the split means describe replication within this protocol.
+
+## Verified CPU rerun
+
+On 2026-12-10, the audit script from [628d49d](https://github.com/chasingboy95/hetero-tag-routing/commit/628d49d2368c0a2b424fe2adbf11928c56acf2c6) was rerun from a fresh script copy with Python 3.12.16 and NumPy 2.3.5. All 18 input SHA-256 checks passed. The rerun generated 36 configuration rows and 12 split rows. A recursive diff against the reference result directory exited successfully with no differences.
+
+| Output | Verified SHA-256 |
+|---|---|
+| `per_configuration.csv` | `429d90a1568f9577ef3054be915de22e6947a9ecdfa077fc2036083128818a21` |
+| `per_split.csv` | `1c63279c30aaade532d3755484a680ea9ed8fbe25d6fbeee53a75f707f60b47f` |
+| `manifest.json` | `27f8910f14f98eedd0582c7ef0fba636cc65e058bb7612c919e03c227a3e6eea` |
