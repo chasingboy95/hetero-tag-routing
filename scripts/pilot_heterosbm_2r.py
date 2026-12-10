@@ -16,7 +16,7 @@ CONDITIONS = ("no_conflict", "planted_conflict", "global_matched")
 CANDIDATES = {"Full": (0, 1), "R1": (0,), "R2": (1,)}
 
 
-def class_slots(y, groups, relation, condition, rng):
+def class_slots(y, groups, relation, condition, rng, conflict):
     slots = np.empty((len(y), IN_DEGREE), dtype=np.int64)
     per_cell = N_PER_GROUP_CLASS * IN_DEGREE
     for label in range(N_CLASSES):
@@ -25,9 +25,12 @@ def class_slots(y, groups, relation, condition, rng):
             counts = np.full(N_CLASSES, 60)
             counts[label] = 1020  # 85% homophily.
             if condition != "no_conflict" and group != relation:
-                counts[:] = 6
-                counts[label] = 102
-                counts[(label + 1) % N_CLASSES] = 1086  # gamma = 0.9.
+                if conflict == "uniform":
+                    counts[:] = per_cell // N_CLASSES
+                else:
+                    counts[:] = 6
+                    counts[label] = 102
+                    counts[(label + 1) % N_CLASSES] = 1086  # gamma = 0.9.
             assert counts.sum() == per_cell and len(ids) == N_PER_GROUP_CLASS
             slots[ids] = rng.permutation(np.repeat(np.arange(N_CLASSES), counts)).reshape(-1, IN_DEGREE)
         if condition == "global_matched":
@@ -62,7 +65,7 @@ def transition_counts(edges, y, groups):
     return counts
 
 
-def generate(seed, mu):
+def generate(seed, mu, conflict="cyclic"):
     y = np.repeat(np.arange(N_CLASSES), 2 * N_PER_GROUP_CLASS)
     groups = np.tile(np.repeat(np.arange(2), N_PER_GROUP_CLASS), N_CLASSES)
     rng = np.random.default_rng(seed)
@@ -75,7 +78,7 @@ def generate(seed, mu):
         edges, counts = [], []
         for relation in (0, 1):
             rng = np.random.default_rng(np.random.SeedSequence([seed, relation, 17]))
-            slots = class_slots(y, groups, relation, condition, rng)
+            slots = class_slots(y, groups, relation, condition, rng, conflict)
             relation_edges = draw_edges(y, slots, rng)
             edges.append(relation_edges)
             counts.append(transition_counts(relation_edges, y, groups))
@@ -84,7 +87,12 @@ def generate(seed, mu):
     planted = all_counts["planted_conflict"].sum(axis=1)
     matched = all_counts["global_matched"].sum(axis=1)
     assert np.array_equal(planted, matched)
-    assert np.all(np.trace(planted, axis1=-1, axis2=-2) / (len(y) * IN_DEGREE) == 0.4675)
+    expected_rate = 0.55 if conflict == "uniform" else 0.4675
+    assert np.all(np.trace(planted, axis1=-1, axis2=-2) / (len(y) * IN_DEGREE) == expected_rate)
+    if conflict == "uniform":
+        for relation in (0, 1):
+            noise_counts = all_counts["planted_conflict"][relation, 1 - relation]
+            assert np.all(noise_counts == N_PER_GROUP_CLASS * IN_DEGREE // N_CLASSES)
     return x, y, groups, inputs, all_counts
 
 
@@ -99,23 +107,33 @@ def make_graph(x, y, edges, split, device):
             split, N_CLASSES, np.ones((2, len(y)), dtype=bool), {"dataset": "HeteroSBM-2R"})
 
 
-def evaluate_val(model, graph, groups, condition, epoch, best_macro):
+def evaluate_val(model, graph, groups, condition, epoch, best_macro, backbone=None):
     xs, _, _, _, idx, labels, (_, val, _), _, _, _ = graph
     rows = []
     masks = CANDIDATES if condition != "features_only" else {"Full": (0, 1)}
     summary = []
     with torch.inference_mode():
+        full_correct = None
         for name, mask in masks.items():
             output = model(xs, idx, mask)
             correct = (output.argmax(-1) == labels).cpu().numpy()[val]
+            if name == "Full":
+                full_correct = correct
             counts = {}
             for group_name, subset in (("All", np.ones(len(val), dtype=bool)),
                                        ("A", groups[val] == 0), ("B", groups[val] == 1)):
                 counts[group_name] = correct[subset].mean()
-                rows.append(dict(condition=condition, candidate=name, group=group_name, n=int(subset.sum()),
-                                 accuracy=float(counts[group_name]), selected_epoch=epoch, full_val_macro=best_macro))
+                row = dict(condition=condition, candidate=name, group=group_name, n=int(subset.sum()),
+                           accuracy=float(counts[group_name]), selected_epoch=epoch, full_val_macro=best_macro)
+                if backbone is not None:
+                    row.update(backbone=backbone,
+                               gain_over_full_pp=100 * (counts[group_name] - full_correct[subset].mean()),
+                               improved=int((subset & correct & ~full_correct).sum()),
+                               worsened=int((subset & ~correct & full_correct).sum()))
+                rows.append(row)
             summary.append(f"{name} All={counts['All']:.2%} A={counts['A']:.2%} B={counts['B']:.2%}")
-    print(f"{condition}: " + " | ".join(summary), flush=True)
+    name = f"{condition}/{backbone}" if backbone is not None else condition
+    print(f"{name}: " + " | ".join(summary), flush=True)
     return rows
 
 
@@ -126,23 +144,35 @@ def main():
     p.add_argument("--train-seed", type=int, default=42)
     p.add_argument("--mu", type=float, default=1.15)
     p.add_argument("--device", default="cuda" if torch.cuda.is_available() else "cpu")
-    p.add_argument("--out", type=Path, default=Path("results/heterosbm_2r_pilot"))
+    p.add_argument("--conflict", choices=("cyclic", "uniform"), default="cyclic")
+    p.add_argument("--out", type=Path)
     a = p.parse_args()
     if not np.isfinite(a.mu) or a.mu < 0:
         p.error("--mu must be finite and nonnegative")
+    uniform = a.conflict == "uniform"
+    if a.out is None:
+        a.out = Path("results/heterosbm_2r_uniform_pilot" if uniform else "results/heterosbm_2r_pilot")
+    if a.out.exists():
+        p.error(f"output path already exists: {a.out}")
     torch.set_num_threads(min(4, torch.get_num_threads()))
     device = torch.device(a.device)
-    x, y, groups, inputs, counts = generate(a.graph_seed, a.mu)
+    x, y, groups, inputs, counts = generate(a.graph_seed, a.mu, a.conflict)
     split = split_labels(y * 2 + groups, np.ones(len(y), dtype=bool), a.split_seed)
-    print("Global class-transition matrices match exactly; planted and matched homophily = 46.75%; in-degree = 8.", flush=True)
+    matched_rate = "55.00%" if uniform else "46.75%"
+    print(f"Global class-transition matrices match exactly; planted and matched homophily = {matched_rate}; in-degree = 8.",
+          flush=True)
     rows = []
     for condition in ("features_only", *CONDITIONS):
         graph = make_graph(x, y, inputs[condition if condition != "features_only" else "no_conflict"], split, device)
         is_mlp = condition == "features_only"
-        model, macro, epoch = train(graph, "mlp" if is_mlp else "typed_attention", not is_mlp,
-                                    a.train_seed, 64, .005, .3, 150, 25,
-                                    model_factory=Diagnostic if is_mlp else TypedAttention)
-        rows.extend(evaluate_val(model, graph, groups, condition, epoch, macro))
+        if is_mlp:
+            backbones = ("mlp",)
+        else:
+            backbones = ("coupled", "typed_attention") if uniform else ("typed_attention",)
+        for backbone in backbones:
+            model, macro, epoch = train(graph, backbone, not is_mlp, a.train_seed, 64, .005, .3, 150, 25,
+                                        model_factory=TypedAttention if backbone == "typed_attention" else Diagnostic)
+            rows.extend(evaluate_val(model, graph, groups, condition, epoch, macro, backbone if uniform else None))
     a.out.mkdir(parents=True, exist_ok=False)
     write_csv(a.out / "validation_accuracy.csv", rows)
     meta = dict(graph_seed=a.graph_seed, split_seed=a.split_seed, train_seed=a.train_seed,
@@ -151,6 +181,9 @@ def main():
                 dropout=.3, epochs=150, patience=25,
                 counts_axis=["relation", "receiver_group", "receiver_class", "sender_class"],
                 transition_counts={name: matrix.tolist() for name, matrix in counts.items()})
+    if uniform:
+        meta.update(conflict=a.conflict, graph_backbones=["coupled", "typed_attention"],
+                    uniform_planted_conditional_class_probability=.25)
     (a.out / "protocol.json").write_text(json.dumps(meta, indent=2) + "\n", encoding="utf-8")
 
 
